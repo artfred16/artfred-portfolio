@@ -300,4 +300,40 @@ export const projects: (Project & {
         liveUrl: "https://chromewebstore.google.com/detail/meowdo/bhoaeifoimadipicbhhlicognnfiecmh",
         githubUrl: "https://github.com/artfred16/meowdo"
     },
+    {
+        id: 10,
+        year: 2026,
+        slug: "whisker-shutter",
+        title: "Whisker Shutter — Photo Editor",
+        description: "Cross-platform (iOS + Android) photo editor built with Expo and React Native, using GPU-accelerated Skia to convert, crop, filter, blur/redact, and watermark — all on-device, so photos never leave the phone.",
+        longDescription: "Whisker Shutter is a cross-platform photo editor for iOS and Android, built with Expo (SDK 57) and React Native and powered by React Native Skia for GPU-accelerated image processing. Every edit happens on-device — photos never leave the phone. From the home menu: Convert & Resize (read HEIC/JPG/PNG, export as JPG/PNG/WEBP/BMP with quality and scale controls), Crop & Rotate (a draggable, resizable crop box with aspect-ratio presets plus rotate and flip), Color & Filters (brightness/contrast/saturation/warmth sliders plus one-touch looks via Skia color matrices), Blur & Markup (paint over regions to blur or pixelate — to hide faces or sensitive info — or draw freehand annotations in any color), and Watermark (stamp custom text or a logo with a 3×3 placement grid, size and opacity). Every editor can save to the photo library and share via the OS share sheet. A small custom 24-bit BMP encoder feeds from Skia's raw pixels for lossless export. Developed solo with AI-assisted (vibe coding) workflows using Claude Code.",
+        image: "/images/ws-1.png",
+        gallery: [
+            "/images/ws-1.png",
+            "/images/ws-2.png",
+            "/images/ws-3.png",
+            "/images/ws-4.png",
+        ],
+        technologies: ["React Native", "Expo", "TypeScript", "Skia", "Reanimated", "Claude Code"],
+        features: [
+            "Convert & resize — HEIC/JPG/PNG in; JPG/PNG/WEBP/BMP out",
+            "Crop & rotate with aspect-ratio presets, rotate and flip",
+            "Color & filters (brightness/contrast/saturation/warmth + one-touch looks)",
+            "Blur or pixelate regions to hide faces / sensitive info",
+            "Freehand markup and annotations",
+            "Text or logo watermark with 3×3 placement, size, opacity",
+            "Save to the photo library and share via the OS share sheet",
+            "GPU-accelerated and fully on-device — photos never leave the phone"
+        ],
+        challenges: [
+            "GPU image pipeline with React Native Skia (color matrices, blur, full-res export)",
+            "Crop and drawing gestures via gesture-handler + Reanimated worklets",
+            "HEIC input decoding and a custom 24-bit BMP encoder for lossless export",
+            "Keeping all processing on-device across iOS and Android"
+        ],
+        role: "Solo Developer (AI-assisted with Claude Code)",
+        duration: "2026",
+        liveUrl: "https://expo.dev/accounts/artfred16/projects/whisker-shutter/builds/f1f674fa-a879-4f0e-b314-760fd4075295",
+        githubUrl: "https://github.com/artfred16/whisker-shutter"
+    },
 ];
