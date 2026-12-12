@@ -209,7 +209,7 @@ export const projects: (Project & {
             "/images/cs-3.png",
             "/images/cs-4.png",
         ],
-        technologies: ["JavaScript", "Chrome Extension", "Manifest V3", "Canvas API", "Tesseract.js", "OffscreenCanvas", "Claude Code"],
+        technologies: ["JavaScript", "Chrome Extension", "Manifest V3", "Canvas API", "Tesseract.js", "OffscreenCanvas"],
         features: [
             "Four capture modes (region, visible, full page, screen/window)",
             "Annotate: arrows, shapes, pen, highlighter, text, blur/redact",
@@ -244,7 +244,7 @@ export const projects: (Project & {
             "/images/tb-3.png",
             "/images/tb-4.png",
         ],
-        technologies: ["JavaScript", "Chrome Extension", "Manifest V3", "Chrome DevTools Protocol", "pdf-lib", "JSZip", "Claude Code"],
+        technologies: ["JavaScript", "Chrome Extension", "Manifest V3", "Chrome DevTools Protocol", "pdf-lib", "JSZip"],
         features: [
             "One-click capture across multiple device viewports",
             "Common presets plus custom viewports (persisted)",
@@ -278,7 +278,7 @@ export const projects: (Project & {
             "/images/md-2.png",
             "/images/md-3.png",
         ],
-        technologies: ["JavaScript", "Chrome Extension", "Manifest V3", "chrome.storage", "chrome.alarms", "Web Audio API", "Claude Code"],
+        technologies: ["JavaScript", "Chrome Extension", "Manifest V3", "chrome.storage", "chrome.alarms", "Web Audio API"],
         features: [
             "Quick capture with a live toolbar badge count",
             "Multiple lists — switch or view all at once",
@@ -314,7 +314,7 @@ export const projects: (Project & {
             "/images/ws-3.png",
             "/images/ws-4.png",
         ],
-        technologies: ["React Native", "Expo", "TypeScript", "Skia", "Reanimated", "Claude Code"],
+        technologies: ["React Native", "Expo", "TypeScript", "Skia", "Reanimated"],
         features: [
             "Convert & resize — HEIC/JPG/PNG in; JPG/PNG/WEBP/BMP out",
             "Crop & rotate with aspect-ratio presets, rotate and flip",
@@ -350,7 +350,7 @@ export const projects: (Project & {
             "/images/mo-3.png",
             "/images/mo-4.png",
         ],
-        technologies: ["React Native", "Expo", "TypeScript", "Expo Router", "SQLite", "Claude Code"],
+        technologies: ["React Native", "Expo", "TypeScript", "Expo Router", "SQLite"],
         features: [
             "Quick + / − lines with a note and a live balance (In / Out totals)",
             "Spreadsheet-style entry: Enter to move on, \"-\" to flip the sign",
