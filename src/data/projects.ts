@@ -201,7 +201,7 @@ export const projects: (Project & {
         slug: "catsnip",
         title: "Catsnip — Screenshot & Annotate",
         description: "Privacy-first Chrome extension (Manifest V3) to capture any region — inside or outside the browser — then crop, annotate, OCR, copy, and save. Everything stays on your device.",
-        longDescription: "Catsnip is a Manifest V3 Chrome extension for capturing and marking up anything on screen. It offers four capture modes — drag a region, the visible tab, a full scrollable page (scroll-and-stitch), or any display or app window via the OS picker, even with the browser hidden. The built-in editor lets you crop and annotate with arrows, shapes, freehand pen, highlighter, text, and blur/redact, with full undo/redo and editable elements, then frame snips on gradient backgrounds. Text recognition runs fully offline against a vendored Tesseract engine — either select-to-copy straight off the image (like macOS Live Text) or extract all text to a side panel. Snips can be copied, saved as PNG/JPEG, or exported together as a ZIP. Built privacy-first: no network, no analytics, no remote code — captured pixels never leave the device. Developed solo with AI-assisted (vibe coding) workflows using Claude Code.",
+        longDescription: "Catsnip is a Manifest V3 Chrome extension for capturing and marking up anything on screen. It offers four capture modes — drag a region, the visible tab, a full scrollable page (scroll-and-stitch), or any display or app window via the OS picker, even with the browser hidden. The built-in editor lets you crop and annotate with arrows, shapes, freehand pen, highlighter, text, and blur/redact, with full undo/redo and editable elements, then frame snips on gradient backgrounds. Text recognition runs fully offline against a vendored Tesseract engine — either select-to-copy straight off the image (like macOS Live Text) or extract all text to a side panel. Snips can be copied, saved as PNG/JPEG, or exported together as a ZIP. Built privacy-first: no network, no analytics, no remote code — captured pixels never leave the device.",
         image: "/images/cs-1.png",
         gallery: [
             "/images/cs-1.png",
@@ -225,7 +225,7 @@ export const projects: (Project & {
             "Running Tesseract OCR fully offline from vendored local files",
             "Hosting desktop capture in a stable editor tab (popups lose focus)"
         ],
-        role: "Solo Developer (AI-assisted with Claude Code)",
+        role: "Solo Developer",
         duration: "2026",
         liveUrl: "https://chromewebstore.google.com/detail/catsnip/nifgllnmdmdcichojnikejecmgllmbkg",
         githubUrl: "https://github.com/artfred16/catsnip"
@@ -236,7 +236,7 @@ export const projects: (Project & {
         slug: "tabbyshot",
         title: "Tabbyshot — Multi-Viewport Screenshots",
         description: "Chrome extension (Manifest V3) that screenshots any page across multiple device viewports in one click, then exports them as separate images, a ZIP, or a single PDF.",
-        longDescription: "Tabbyshot is a Manifest V3 Chrome extension that renders the active tab at multiple device sizes and screenshots each in one click. It ships common viewport presets (iPhone SE, iPhone 14 Pro, Pixel 7, iPad Mini/Pro, Laptop, Full HD, QHD), supports custom viewports, and persists your list via chrome.storage. It captures full-page or visible-area as PNG or JPEG, previews every shot as a thumbnail (rename, include/exclude), and exports as images, a ZIP, or a single PDF — one page per viewport, embedding JPEG when it is smaller. Two capture engines are chosen automatically per page: a high-fidelity hidden engine via chrome.debugger (CDP device emulation), and an iframe fallback in the results tab that re-injects the session cookie so logged-in pages render logged-in even when other extensions block the debugger. It also auto-hides cookie banners and floating bars for clean shots. Developed solo with AI-assisted (vibe coding) workflows using Claude Code.",
+        longDescription: "Tabbyshot is a Manifest V3 Chrome extension that renders the active tab at multiple device sizes and screenshots each in one click. It ships common viewport presets (iPhone SE, iPhone 14 Pro, Pixel 7, iPad Mini/Pro, Laptop, Full HD, QHD), supports custom viewports, and persists your list via chrome.storage. It captures full-page or visible-area as PNG or JPEG, previews every shot as a thumbnail (rename, include/exclude), and exports as images, a ZIP, or a single PDF — one page per viewport, embedding JPEG when it is smaller. Two capture engines are chosen automatically per page: a high-fidelity hidden engine via chrome.debugger (CDP device emulation), and an iframe fallback in the results tab that re-injects the session cookie so logged-in pages render logged-in even when other extensions block the debugger. It also auto-hides cookie banners and floating bars for clean shots.",
         image: "/images/tb-1.png",
         gallery: [
             "/images/tb-1.png",
@@ -260,7 +260,7 @@ export const projects: (Project & {
             "Reliable per-viewport widths including real mobile emulation",
             "Packaging multi-page PDFs with per-image JPEG/PNG selection"
         ],
-        role: "Solo Developer (AI-assisted with Claude Code)",
+        role: "Solo Developer",
         duration: "2026",
         liveUrl: "https://chromewebstore.google.com/detail/tabbyshot/lgggidkebfkfikeegpajhplnenilkoda",
         githubUrl: "https://github.com/artfred16/tabbyshot-extension"
@@ -271,7 +271,7 @@ export const projects: (Project & {
         slug: "meowdo",
         title: "Meowdo — To-dos & Reminders",
         description: "Privacy-first Chrome extension (Manifest V3) for fast to-do lists: organize into lists, see what's left on the toolbar badge, and get optional reminders — all on your device.",
-        longDescription: "Meowdo is a Manifest V3 Chrome extension that keeps your tasks one click away in the toolbar. Capture a task in a keystroke, group tasks into as many lists as you like (Work, Home, Shopping…) or view all at once, and see how many are left right on the toolbar badge. Complete tasks, filter by All / Active / Done, edit in place, and clear completed. Any task can carry an optional reminder — pick a preset (in 30 minutes, 1 hour, this evening, tomorrow) or an exact date/time — and when it's due Meowdo delivers three cues: a system notification (with Mark done / Snooze), a prominent on-screen alert window, and a built-in Web Audio chime that sounds the same on Windows, Linux, and macOS. Because alarms persist and wake the service worker, a reminder that falls due while Chrome is closed is delivered on next start. Built privacy-first: no account, no sync server, no analytics, no remote code — tasks live in chrome.storage.local on-device only. Developed solo with AI-assisted (vibe coding) workflows using Claude Code.",
+        longDescription: "Meowdo is a Manifest V3 Chrome extension that keeps your tasks one click away in the toolbar. Capture a task in a keystroke, group tasks into as many lists as you like (Work, Home, Shopping…) or view all at once, and see how many are left right on the toolbar badge. Complete tasks, filter by All / Active / Done, edit in place, and clear completed. Any task can carry an optional reminder — pick a preset (in 30 minutes, 1 hour, this evening, tomorrow) or an exact date/time — and when it's due Meowdo delivers three cues: a system notification (with Mark done / Snooze), a prominent on-screen alert window, and a built-in Web Audio chime that sounds the same on Windows, Linux, and macOS. Because alarms persist and wake the service worker, a reminder that falls due while Chrome is closed is delivered on next start. Built privacy-first: no account, no sync server, no analytics, no remote code — tasks live in chrome.storage.local on-device only.",
         image: "/images/md-1.png",
         gallery: [
             "/images/md-1.png",
@@ -295,7 +295,7 @@ export const projects: (Project & {
             "Keeping popup and worker in sync on one chrome.storage.local model",
             "On-screen alert window as a fallback when OS notifications are blocked"
         ],
-        role: "Solo Developer (AI-assisted with Claude Code)",
+        role: "Solo Developer",
         duration: "2026",
         liveUrl: "https://chromewebstore.google.com/detail/meowdo/bhoaeifoimadipicbhhlicognnfiecmh",
         githubUrl: "https://github.com/artfred16/meowdo"
@@ -306,7 +306,7 @@ export const projects: (Project & {
         slug: "whisker-shutter",
         title: "Whisker Shutter — Photo Editor",
         description: "Cross-platform (iOS + Android) photo editor built with Expo and React Native, using GPU-accelerated Skia to convert, crop, filter, blur/redact, and watermark — all on-device, so photos never leave the phone.",
-        longDescription: "Whisker Shutter is a cross-platform photo editor for iOS and Android, built with Expo (SDK 57) and React Native and powered by React Native Skia for GPU-accelerated image processing. Every edit happens on-device — photos never leave the phone. From the home menu: Convert & Resize (read HEIC/JPG/PNG, export as JPG/PNG/WEBP/BMP with quality and scale controls), Crop & Rotate (a draggable, resizable crop box with aspect-ratio presets plus rotate and flip), Color & Filters (brightness/contrast/saturation/warmth sliders plus one-touch looks via Skia color matrices), Blur & Markup (paint over regions to blur or pixelate — to hide faces or sensitive info — or draw freehand annotations in any color), and Watermark (stamp custom text or a logo with a 3×3 placement grid, size and opacity). Every editor can save to the photo library and share via the OS share sheet. A small custom 24-bit BMP encoder feeds from Skia's raw pixels for lossless export. Developed solo with AI-assisted (vibe coding) workflows using Claude Code.",
+        longDescription: "Whisker Shutter is a cross-platform photo editor for iOS and Android, built with Expo (SDK 57) and React Native and powered by React Native Skia for GPU-accelerated image processing. Every edit happens on-device — photos never leave the phone. From the home menu: Convert & Resize (read HEIC/JPG/PNG, export as JPG/PNG/WEBP/BMP with quality and scale controls), Crop & Rotate (a draggable, resizable crop box with aspect-ratio presets plus rotate and flip), Color & Filters (brightness/contrast/saturation/warmth sliders plus one-touch looks via Skia color matrices), Blur & Markup (paint over regions to blur or pixelate — to hide faces or sensitive info — or draw freehand annotations in any color), and Watermark (stamp custom text or a logo with a 3×3 placement grid, size and opacity). Every editor can save to the photo library and share via the OS share sheet. A small custom 24-bit BMP encoder feeds from Skia's raw pixels for lossless export.",
         image: "/images/ws-1.png",
         gallery: [
             "/images/ws-1.png",
@@ -331,7 +331,7 @@ export const projects: (Project & {
             "HEIC input decoding and a custom 24-bit BMP encoder for lossless export",
             "Keeping all processing on-device across iOS and Android"
         ],
-        role: "Solo Developer (AI-assisted with Claude Code)",
+        role: "Solo Developer",
         duration: "2026",
         liveUrl: "https://expo.dev/accounts/artfred16/projects/whisker-shutter/builds/f1f674fa-a879-4f0e-b314-760fd4075295",
         githubUrl: "https://github.com/artfred16/whisker-shutter"
@@ -342,7 +342,7 @@ export const projects: (Project & {
         slug: "monieover",
         title: "Monieover — Quick Money Sheets",
         description: "Cross-platform (iOS + Android) Expo app for jotting down money fast: quick + and − lines with a note that add up to a live balance, organized into folders and tags, autosaved on-device.",
-        longDescription: "Monieover (\"the money left over\") is a phone app for jotting down money as quickly as you'd type into a spreadsheet. Each sheet is a two-column list of amounts and descriptions that adds up to a live balance, with In and Out totals right under the last line. Entry is spreadsheet-style: there's always a blank row at the end, Enter moves from amount to description to the next row, typing \"-\" makes a line negative, and a new row copies the sign of the row above. Nothing ever needs saving: every keystroke is autosaved, and empty sheets are discarded. Sheets live in coloured folders (General, Household and Lending to start, with one-tap suggestions for more) and can carry any number of coloured tags. The home screen shows recent sheets, folders and tags, with search by title. A Lending sheet works as an IOU tracker: the balance is what's still owed. The app follows each platform's conventions (Material icons and a floating action button on Android, Notes-style header buttons on iOS), supports light, dark and system themes, and guards against data loss: deleting a sheet asks first, each sheet can be set to Ask first, Quick or Locked for deleting lines, and every line delete can be undone. It's built for Filipino users, with ₱ as the default currency. Developed solo with AI-assisted (vibe coding) workflows using Claude Code.",
+        longDescription: "Monieover (\"the money left over\") is a phone app for jotting down money as quickly as you'd type into a spreadsheet. Each sheet is a two-column list of amounts and descriptions that adds up to a live balance, with In and Out totals right under the last line. Entry is spreadsheet-style: there's always a blank row at the end, Enter moves from amount to description to the next row, typing \"-\" makes a line negative, and a new row copies the sign of the row above. Nothing ever needs saving: every keystroke is autosaved, and empty sheets are discarded. Sheets live in coloured folders (General, Household and Lending to start, with one-tap suggestions for more) and can carry any number of coloured tags. The home screen shows recent sheets, folders and tags, with search by title. A Lending sheet works as an IOU tracker: the balance is what's still owed. The app follows each platform's conventions (Material icons and a floating action button on Android, Notes-style header buttons on iOS), supports light, dark and system themes, and guards against data loss: deleting a sheet asks first, each sheet can be set to Ask first, Quick or Locked for deleting lines, and every line delete can be undone. It's built for Filipino users, with ₱ as the default currency.",
         image: "/images/mo-1.png",
         gallery: [
             "/images/mo-1.png",
@@ -367,7 +367,7 @@ export const projects: (Project & {
             "Keeping the line being typed above the keyboard with Android edge-to-edge",
             "Matching each platform's conventions from one codebase"
         ],
-        role: "Solo Developer (AI-assisted with Claude Code)",
+        role: "Solo Developer",
         duration: "2026",
         liveUrl: "https://expo.dev/accounts/artfred16/projects/monieover/builds/e2fa7739-a90b-4722-97f6-5920429310fb"
     },
