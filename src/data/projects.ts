@@ -368,6 +368,7 @@ export const projects: (Project & {
             "Matching each platform's conventions from one codebase"
         ],
         role: "Solo Developer (AI-assisted with Claude Code)",
-        duration: "2026"
+        duration: "2026",
+        liveUrl: "https://expo.dev/accounts/artfred16/projects/monieover/builds/e2fa7739-a90b-4722-97f6-5920429310fb"
     },
 ];
