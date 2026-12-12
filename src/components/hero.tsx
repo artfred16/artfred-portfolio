@@ -32,7 +32,7 @@ export default function Hero() {
             </div>
             
             <p className="text-lg text-slate-300 leading-relaxed">
-              Experienced Laravel and Vue.js developer based in the Philippines, focused on building scalable web applications that solve real business problems. Passionate about modern web technologies and shipping side projects fast with AI-assisted (vibe coding) workflows.
+              Experienced Laravel and Vue.js developer based in the Philippines, focused on building scalable web applications that solve real business problems. Passionate about modern web technologies and shipping side projects fast.
             </p>
             
             <div className="flex flex-wrap gap-4">
