@@ -336,4 +336,38 @@ export const projects: (Project & {
         liveUrl: "https://expo.dev/accounts/artfred16/projects/whisker-shutter/builds/f1f674fa-a879-4f0e-b314-760fd4075295",
         githubUrl: "https://github.com/artfred16/whisker-shutter"
     },
+    {
+        id: 11,
+        year: 2026,
+        slug: "monieover",
+        title: "Monieover — Quick Money Sheets",
+        description: "Cross-platform (iOS + Android) Expo app for jotting down money fast: quick + and − lines with a note that add up to a live balance, organized into folders and tags, autosaved on-device.",
+        longDescription: "Monieover (\"the money left over\") is a phone app for jotting down money as quickly as you'd type into a spreadsheet. Each sheet is a two-column list of amounts and descriptions that adds up to a live balance, with In and Out totals right under the last line. Entry is spreadsheet-style: there's always a blank row at the end, Enter moves from amount to description to the next row, typing \"-\" makes a line negative, and a new row copies the sign of the row above. Nothing ever needs saving: every keystroke is autosaved, and empty sheets are discarded. Sheets live in coloured folders (General, Household and Lending to start, with one-tap suggestions for more) and can carry any number of coloured tags. The home screen shows recent sheets, folders and tags, with search by title. A Lending sheet works as an IOU tracker: the balance is what's still owed. The app follows each platform's conventions (Material icons and a floating action button on Android, Notes-style header buttons on iOS), supports light, dark and system themes, and guards against data loss: deleting a sheet asks first, each sheet can be set to Ask first, Quick or Locked for deleting lines, and every line delete can be undone. It's built for Filipino users, with ₱ as the default currency. Developed solo with AI-assisted (vibe coding) workflows using Claude Code.",
+        image: "/images/mo-1.png",
+        gallery: [
+            "/images/mo-1.png",
+            "/images/mo-2.png",
+            "/images/mo-3.png",
+            "/images/mo-4.png",
+        ],
+        technologies: ["React Native", "Expo", "TypeScript", "Expo Router", "SQLite", "Claude Code"],
+        features: [
+            "Quick + / − lines with a note and a live balance (In / Out totals)",
+            "Spreadsheet-style entry: Enter to move on, \"-\" to flip the sign",
+            "Autosave everything, with no Save button",
+            "Coloured folders and tags, recent sheets and search by title",
+            "Lending sheets double as IOU trackers",
+            "Light, dark and system themes",
+            "Safe deleting: confirm, per-sheet lock, and undo",
+            "Platform-native look on iOS and Android"
+        ],
+        challenges: [
+            "Autosave that never drops a keystroke (debounced writes flushed on leave)",
+            "Sync-ready SQLite schema: UUIDs, soft deletes, integer centavos, versioned migrations",
+            "Keeping the line being typed above the keyboard with Android edge-to-edge",
+            "Matching each platform's conventions from one codebase"
+        ],
+        role: "Solo Developer (AI-assisted with Claude Code)",
+        duration: "2026"
+    },
 ];
