@@ -1,4 +1,24 @@
+import { useState } from "react";
 import { languages, tools } from "@/data/tech-stack.ts";
+
+type TechItem = { name: string; icon: string; color: string; imageIcon?: string };
+
+// Renders the remote logo, falling back to the Font Awesome icon if the image fails to load.
+function TechIcon({ item }: { item: TechItem }) {
+  const [failed, setFailed] = useState(false);
+  if (item.imageIcon && !failed) {
+    return (
+      <img
+        src={item.imageIcon}
+        alt={item.name}
+        loading="lazy"
+        onError={() => setFailed(true)}
+        className="w-10 h-10 mb-3 object-contain group-hover:scale-110 transition-transform"
+      />
+    );
+  }
+  return <i className={`${item.icon} text-4xl ${item.color} mb-3 group-hover:scale-110 transition-transform`}></i>;
+}
 
 export default function Skills() {
 
@@ -31,15 +51,7 @@ export default function Skills() {
                   rel="noopener noreferrer"
                   className="flex flex-col items-center hover:scale-105 transition-transform cursor-pointer group"
                 >
-                  {lang.imageIcon ? (
-                    <img 
-                      src={lang.imageIcon} 
-                      alt={lang.name}
-                      className="w-10 h-10 mb-3 group-hover:scale-110 transition-transform"
-                    />
-                  ) : (
-                    <i className={`${lang.icon} text-4xl ${lang.color} mb-3 group-hover:scale-110 transition-transform`}></i>
-                  )}
+                  <TechIcon item={lang} />
                   <span className="text-sm text-slate-300 text-center w-full group-hover:text-ocean-primary transition-colors">{lang.name}</span>
                 </a>
               ))}
@@ -61,15 +73,7 @@ export default function Skills() {
                   rel="noopener noreferrer"
                   className="flex flex-col items-center hover:scale-105 transition-transform cursor-pointer group"
                 >
-                  {tool.imageIcon ? (
-                    <img 
-                      src={tool.imageIcon} 
-                      alt={tool.name}
-                      className="w-10 h-10 mb-3 group-hover:scale-110 transition-transform"
-                    />
-                  ) : (
-                    <i className={`${tool.icon} text-4xl ${tool.color} mb-3 group-hover:scale-110 transition-transform`}></i>
-                  )}
+                  <TechIcon item={tool} />
                   <span className="text-sm text-slate-300 text-center w-full group-hover:text-ocean-primary transition-colors">{tool.name}</span>
                 </a>
               ))}
