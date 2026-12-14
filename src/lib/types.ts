@@ -25,6 +25,7 @@ export interface Project {
   technologies: string[];
   githubUrl?: string;
   liveUrl?: string;
+  releasesUrl?: string;
 }
 
 export interface ContactInfo {

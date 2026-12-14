@@ -200,45 +200,51 @@ export const projects: (Project & {
         year: 2026,
         slug: "catsnip",
         title: "Catsnip — Screenshot & Annotate",
-        description: "Privacy-first Chrome extension (Manifest V3) to capture any region — inside or outside the browser — then crop, annotate, OCR, copy, and save. Everything stays on your device.",
-        longDescription: "Catsnip is a Manifest V3 Chrome extension for capturing and marking up anything on screen. It offers four capture modes — drag a region, the visible tab, a full scrollable page (scroll-and-stitch), or any display or app window via the OS picker, even with the browser hidden. The built-in editor lets you crop and annotate with arrows, shapes, freehand pen, highlighter, text, and blur/redact, with full undo/redo and editable elements, then frame snips on gradient backgrounds. Text recognition runs fully offline against a vendored Tesseract engine — either select-to-copy straight off the image (like macOS Live Text) or extract all text to a side panel. Snips can be copied, saved as PNG/JPEG, or exported together as a ZIP. Built privacy-first: no network, no analytics, no remote code — captured pixels never leave the device.",
-        image: "/images/cs-1.png",
+        description: "Privacy-first Chrome extension (Manifest V3) to capture any region — inside or outside the browser — then crop, annotate with numbered steps, OCR, copy, and save. Everything stays on your device.",
+        longDescription: "Catsnip is a Manifest V3 Chrome extension for capturing and marking up anything on screen. It offers four capture modes — drag a region, the visible tab, a full scrollable page (scroll-and-stitch), or any display or app window via the OS picker, even with the browser hidden. The built-in editor lets you crop and annotate with arrows, shapes, freehand pen, highlighter, text, blur/redact, and numbered step markers (1, 2, 3…) that renumber themselves when one is deleted, with full undo/redo and editable elements, then frame snips on gradient backgrounds. Crops and stitched full pages are pixel-exact, even across displays and at 125%/150% scaling. Text recognition runs fully offline against a vendored Tesseract engine — either select-to-copy straight off the image (like macOS Live Text) or extract all text to a side panel — and never brings back text you have since blurred. Snips, even large full-page ones, can be copied, saved as PNG/JPEG, or exported together as a ZIP. Built privacy-first: no network, no analytics, no remote code — captured pixels never leave the device.",
+        image: "/images/cs-cover.png",
         gallery: [
+            "/images/cs-cover.png",
             "/images/cs-1.png",
             "/images/cs-2.png",
             "/images/cs-3.png",
             "/images/cs-4.png",
+            "/images/cs-5.png",
         ],
         technologies: ["JavaScript", "Chrome Extension", "Manifest V3", "Canvas API", "Tesseract.js", "OffscreenCanvas"],
         features: [
             "Four capture modes (region, visible, full page, screen/window)",
             "Annotate: arrows, shapes, pen, highlighter, text, blur/redact",
+            "Numbered step markers that renumber themselves",
             "Editable annotations with undo/redo",
             "Offline OCR (vendored Tesseract) with select-to-copy",
             "Background framing with gradient presets",
             "Copy, save PNG/JPEG, or export all as a ZIP",
+            "Keyboard and screen-reader friendly editor",
             "Private by design — nothing leaves the device"
         ],
         challenges: [
             "Capturing a clean region shot without the selection UI in the result",
-            "Scroll-and-stitch full-page capture under Chrome's rate limit",
+            "Pixel-exact crops and seam-free scroll-and-stitch at fractional display scaling",
             "Running Tesseract OCR fully offline from vendored local files",
             "Hosting desktop capture in a stable editor tab (popups lose focus)"
         ],
         role: "Solo Developer",
         duration: "2026",
         liveUrl: "https://chromewebstore.google.com/detail/catsnip/nifgllnmdmdcichojnikejecmgllmbkg",
-        githubUrl: "https://github.com/artfred16/catsnip"
+        githubUrl: "https://github.com/artfred16/catsnip",
+        releasesUrl: "https://artfred16.github.io/releases/catsnip/"
     },
     {
         id: 8,
         year: 2026,
         slug: "tabbyshot",
         title: "Tabbyshot — Multi-Viewport Screenshots",
-        description: "Chrome extension (Manifest V3) that screenshots any page across multiple device viewports in one click, then exports them as separate images, a ZIP, or a single PDF.",
-        longDescription: "Tabbyshot is a Manifest V3 Chrome extension that renders the active tab at multiple device sizes and screenshots each in one click. It ships common viewport presets (iPhone SE, iPhone 14 Pro, Pixel 7, iPad Mini/Pro, Laptop, Full HD, QHD), supports custom viewports, and persists your list via chrome.storage. It captures full-page or visible-area as PNG or JPEG, previews every shot as a thumbnail (rename, include/exclude), and exports as images, a ZIP, or a single PDF — one page per viewport, embedding JPEG when it is smaller. Two capture engines are chosen automatically per page: a high-fidelity hidden engine via chrome.debugger (CDP device emulation), and an iframe fallback in the results tab that re-injects the session cookie so logged-in pages render logged-in even when other extensions block the debugger. It also auto-hides cookie banners and floating bars for clean shots.",
-        image: "/images/tb-1.png",
+        description: "Chrome extension (Manifest V3) that screenshots any page across multiple device viewports, in light or dark mode, in one click, then exports them as separate images, a ZIP, or a single PDF.",
+        longDescription: "Tabbyshot is a Manifest V3 Chrome extension that renders the active tab at multiple device sizes and screenshots each in one click. It ships common viewport presets (iPhone SE, iPhone 14 Pro, Pixel 7, iPad Mini/Pro, Laptop, Full HD, QHD), supports custom viewports, and persists your list via chrome.storage. It captures full-page or visible-area as PNG or JPEG, can force the page's light or dark color scheme (or follow the browser) so both themes can be shot regardless of the OS setting, previews every shot as a thumbnail (rename, include/exclude), and exports as images, a ZIP, or a single PDF — one page per viewport, embedding JPEG when it is smaller. Two capture engines are chosen automatically per page: a high-fidelity hidden engine via chrome.debugger (CDP device emulation), and an iframe fallback in the results tab that re-injects the session cookie so logged-in pages render logged-in even when other extensions block the debugger. Those network rules apply only to the capture tab and are removed when it ends, and the extension no longer needs the tabs permission. It also auto-hides cookie banners and floating bars for clean shots.",
+        image: "/images/tb-cover.png",
         gallery: [
+            "/images/tb-cover.png",
             "/images/tb-1.png",
             "/images/tb-2.png",
             "/images/tb-3.png",
@@ -249,10 +255,11 @@ export const projects: (Project & {
             "One-click capture across multiple device viewports",
             "Common presets plus custom viewports (persisted)",
             "Full-page or visible-area, PNG or JPEG",
+            "Light / Dark / Auto color scheme capture",
             "Thumbnail preview with rename and include/exclude",
             "Export as images, a ZIP, or a single PDF",
             "Auto-hide cookie banners and floating bars",
-            "Logged-in capture via session-cookie re-injection"
+            "Logged-in capture via session-cookie re-injection, scoped to the capture tab"
         ],
         challenges: [
             "Two capture engines with automatic per-page fallback",
@@ -263,20 +270,23 @@ export const projects: (Project & {
         role: "Solo Developer",
         duration: "2026",
         liveUrl: "https://chromewebstore.google.com/detail/tabbyshot/lgggidkebfkfikeegpajhplnenilkoda",
-        githubUrl: "https://github.com/artfred16/tabbyshot-extension"
+        githubUrl: "https://github.com/artfred16/tabbyshot-extension",
+        releasesUrl: "https://artfred16.github.io/releases/tabbyshot/"
     },
     {
         id: 9,
         year: 2026,
         slug: "meowdo",
         title: "Meowdo — To-dos & Reminders",
-        description: "Privacy-first Chrome extension (Manifest V3) for fast to-do lists: organize into lists, see what's left on the toolbar badge, and get optional reminders — all on your device.",
-        longDescription: "Meowdo is a Manifest V3 Chrome extension that keeps your tasks one click away in the toolbar. Capture a task in a keystroke, group tasks into as many lists as you like (Work, Home, Shopping…) or view all at once, and see how many are left right on the toolbar badge. Complete tasks, filter by All / Active / Done, edit in place, and clear completed. Any task can carry an optional reminder — pick a preset (in 30 minutes, 1 hour, this evening, tomorrow) or an exact date/time — and when it's due Meowdo delivers three cues: a system notification (with Mark done / Snooze), a prominent on-screen alert window, and a built-in Web Audio chime that sounds the same on Windows, Linux, and macOS. Because alarms persist and wake the service worker, a reminder that falls due while Chrome is closed is delivered on next start. Built privacy-first: no account, no sync server, no analytics, no remote code — tasks live in chrome.storage.local on-device only.",
-        image: "/images/md-1.png",
+        description: "Privacy-first Chrome extension (Manifest V3) for fast to-do lists: organize into lists, see what's left on the toolbar badge, and get optional reminders that can repeat daily, on weekdays or weekly — all on your device.",
+        longDescription: "Meowdo is a Manifest V3 Chrome extension that keeps your tasks one click away in the toolbar. Capture a task in a keystroke, group tasks into as many lists as you like (Work, Home, Shopping…) or view all at once, and see how many are left right on the toolbar badge. Complete tasks, filter by All / Active / Done, edit in place, and clear completed. Any task can carry an optional reminder — pick a preset (in 30 minutes, 1 hour, this evening, tomorrow) or an exact date/time — and can repeat every day, on weekdays, or every week, at the same local time even across daylight-saving changes. When it's due Meowdo delivers three cues: a system notification (with Mark done / Snooze), a prominent on-screen alert window, and a built-in Web Audio chime that sounds the same on Windows, Linux, and macOS. Because alarms persist and wake the service worker, a reminder that falls due while Chrome is closed is delivered on next start; snoozing a repeating reminder delays only that occurrence, and a completed repeating task returns to the list on schedule. Built privacy-first: no account, no sync server, no analytics, no remote code — tasks live in chrome.storage.local on-device only.",
+        image: "/images/md-cover.png",
         gallery: [
+            "/images/md-cover.png",
             "/images/md-1.png",
             "/images/md-2.png",
             "/images/md-3.png",
+            "/images/md-4.png",
         ],
         technologies: ["JavaScript", "Chrome Extension", "Manifest V3", "chrome.storage", "chrome.alarms", "Web Audio API"],
         features: [
@@ -285,12 +295,15 @@ export const projects: (Project & {
             "Complete, filter (All / Active / Done), clear completed",
             "Edit tasks in place",
             "Optional reminders — presets or an exact date/time",
+            "Repeating reminders — daily, weekdays, or weekly",
             "System notification + on-screen alert + cross-platform chime",
             "Reminders fire even if Chrome was closed",
+            "Keyboard friendly, with visible focus and Esc to close",
             "Private by design — nothing leaves the device"
         ],
         challenges: [
             "Reliable reminders via persistent chrome.alarms waking the service worker",
+            "DST-safe repeat scheduling without drift after a snooze",
             "Playing a cross-platform chime from a worker through an offscreen document",
             "Keeping popup and worker in sync on one chrome.storage.local model",
             "On-screen alert window as a fallback when OS notifications are blocked"
@@ -298,7 +311,8 @@ export const projects: (Project & {
         role: "Solo Developer",
         duration: "2026",
         liveUrl: "https://chromewebstore.google.com/detail/meowdo/bhoaeifoimadipicbhhlicognnfiecmh",
-        githubUrl: "https://github.com/artfred16/meowdo"
+        githubUrl: "https://github.com/artfred16/meowdo",
+        releasesUrl: "https://artfred16.github.io/releases/meowdo/"
     },
     {
         id: 10,

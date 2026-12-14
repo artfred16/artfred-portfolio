@@ -33,7 +33,7 @@ export default function ProjectPreview() {
                 <h1 className="text-3xl md:text-4xl font-bold mb-2">{project.title}</h1>
                 <p className="text-slate-400 text-lg">{project.description}</p>
               </div>
-              <div className="flex space-x-4 md:mt-0 mt-4">
+              <div className="flex flex-wrap justify-center gap-4 md:mt-0 mt-4">
                 {project.liveUrl && (
                     <a
                         href={project.liveUrl}
@@ -43,6 +43,17 @@ export default function ProjectPreview() {
                     >
                       <i className="fas fa-external-link-alt mr-2 my-auto"></i>
                       Live Demo
+                    </a>
+                )}
+                {project.releasesUrl && (
+                    <a
+                        href={project.releasesUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary"
+                    >
+                      <i className="fas fa-tag mr-2"></i>
+                      Releases
                     </a>
                 )}
                 {project.githubUrl && (
@@ -191,6 +202,17 @@ export default function ProjectPreview() {
                       >
                         <i className="fas fa-external-link-alt"></i>
                         <span>View Live Project</span>
+                      </a>
+                  )}
+                  {project.releasesUrl && (
+                      <a
+                          href={project.releasesUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center space-x-3 text-ocean-primary hover:text-ocean-primary/80 transition-colors"
+                      >
+                        <i className="fas fa-tag"></i>
+                        <span>Release Notes</span>
                       </a>
                   )}
                   {project.githubUrl && (
