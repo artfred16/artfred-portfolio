@@ -77,17 +77,6 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 <i className="fas fa-globe"></i>
               </a>
             )}
-            {project.releasesUrl && (
-              <a
-                href={project.releasesUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 hover:text-code-blue transition-colors"
-                title="Releases"
-              >
-                <i className="fas fa-tag"></i>
-              </a>
-            )}
           </div>
           <button
             onClick={() => window.location.href = `#/projects/${project.slug}`}

@@ -231,9 +231,8 @@ export const projects: (Project & {
         ],
         role: "Solo Developer",
         duration: "2026",
-        liveUrl: "https://chromewebstore.google.com/detail/catsnip/nifgllnmdmdcichojnikejecmgllmbkg",
-        githubUrl: "https://github.com/artfred16/catsnip",
-        releasesUrl: "https://artfred16.github.io/releases/catsnip/"
+        liveUrl: "https://artfred16.github.io/releases/catsnip/",
+        githubUrl: "https://github.com/artfred16/catsnip"
     },
     {
         id: 8,
@@ -269,9 +268,8 @@ export const projects: (Project & {
         ],
         role: "Solo Developer",
         duration: "2026",
-        liveUrl: "https://chromewebstore.google.com/detail/tabbyshot/lgggidkebfkfikeegpajhplnenilkoda",
-        githubUrl: "https://github.com/artfred16/tabbyshot-extension",
-        releasesUrl: "https://artfred16.github.io/releases/tabbyshot/"
+        liveUrl: "https://artfred16.github.io/releases/tabbyshot/",
+        githubUrl: "https://github.com/artfred16/tabbyshot-extension"
     },
     {
         id: 9,
@@ -310,9 +308,8 @@ export const projects: (Project & {
         ],
         role: "Solo Developer",
         duration: "2026",
-        liveUrl: "https://chromewebstore.google.com/detail/meowdo/bhoaeifoimadipicbhhlicognnfiecmh",
-        githubUrl: "https://github.com/artfred16/meowdo",
-        releasesUrl: "https://artfred16.github.io/releases/meowdo/"
+        liveUrl: "https://artfred16.github.io/releases/meowdo/",
+        githubUrl: "https://github.com/artfred16/meowdo"
     },
     {
         id: 10,
