@@ -318,12 +318,11 @@ export const projects: (Project & {
         title: "Whisker Shutter — Photo Editor",
         description: "Cross-platform (iOS + Android) photo editor built with Expo and React Native, using GPU-accelerated Skia to convert, crop, filter, blur/redact, and watermark — all on-device, so photos never leave the phone.",
         longDescription: "Whisker Shutter is a cross-platform photo editor for iOS and Android, built with Expo (SDK 57) and React Native and powered by React Native Skia for GPU-accelerated image processing. Every edit happens on-device — photos never leave the phone. From the home menu: Convert & Resize (read HEIC/JPG/PNG, export as JPG/PNG/WEBP/BMP with quality and scale controls), Crop & Rotate (a draggable, resizable crop box with aspect-ratio presets plus rotate and flip), Color & Filters (brightness/contrast/saturation/warmth sliders plus one-touch looks via Skia color matrices), Blur & Markup (paint over regions to blur or pixelate — to hide faces or sensitive info — or draw freehand annotations in any color), and Watermark (stamp custom text or a logo with a 3×3 placement grid, size and opacity). Every editor can save to the photo library and share via the OS share sheet. A small custom 24-bit BMP encoder feeds from Skia's raw pixels for lossless export.",
-        image: "/images/ws-1.png",
+        image: "/images/ws-cover.png",
         gallery: [
+            "/images/ws-cover.png",
             "/images/ws-1.png",
             "/images/ws-2.png",
-            "/images/ws-3.png",
-            "/images/ws-4.png",
         ],
         technologies: ["React Native", "Expo", "TypeScript", "Skia", "Reanimated"],
         features: [
