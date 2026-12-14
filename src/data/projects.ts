@@ -333,7 +333,7 @@ export const projects: (Project & {
         ],
         role: "Solo Developer",
         duration: "2026",
-        liveUrl: "https://expo.dev/accounts/artfred16/projects/whisker-shutter/builds/f1f674fa-a879-4f0e-b314-760fd4075295",
+        liveUrl: "https://artfred16.github.io/releases/whisker/",
         githubUrl: "https://github.com/artfred16/whisker-shutter"
     },
     {
@@ -369,6 +369,40 @@ export const projects: (Project & {
         ],
         role: "Solo Developer",
         duration: "2026",
-        liveUrl: "https://expo.dev/accounts/artfred16/projects/monieover/builds/e2fa7739-a90b-4722-97f6-5920429310fb"
+        liveUrl: "https://artfred16.github.io/releases/monieover/"
+    },
+    {
+        id: 12,
+        year: 2026,
+        slug: "satchel",
+        title: "Satchel — Clipboard Manager",
+        description: "Cross-platform (macOS, Windows, Linux) desktop clipboard manager built with Tauri 2 and Svelte 5: everything you copy, one shortcut away, with rich previews for code, links, colors, rich text, images and files.",
+        longDescription: "Satchel is a desktop clipboard history manager for macOS (Apple Silicon and Intel), Windows and Linux, built with a Rust core on Tauri 2 and a Svelte 5 interface. It keeps everything you copy and shows it with real previews: syntax-highlighted code, link chips, color swatches, sanitized rich text (HTML and RTF), image thumbnails with dimensions and size, and files with their system icons. Press ⌘⇧V (Ctrl+Shift+V on Windows and Linux), pick an item, and Satchel puts it back on the clipboard, returns focus to the app you were using and pastes it for you. It's keyboard first: Enter pastes in the original format, Shift+Enter pastes as plain text, ⌘1–9 paste the first nine items, and Space enlarges a preview. The panel can sit on any edge of the screen or float in the center, as large cards or compact rows with a preview pane. History is searchable with SQLite full-text search, filterable by Text, Images, Files or Pinned, and pinned items are never evicted. Privacy is built in: history stays on the machine, entries that password managers mark as concealed are skipped, apps can be ignored, and the only network call is an optional daily update check. Installers for every platform (.dmg, .msi/.exe, .AppImage, .deb) are built in CI on each tagged release.",
+        image: "/images/sa-1.jpg",
+        gallery: [
+            "/images/sa-1.jpg",
+            "/images/sa-2.jpg",
+            "/images/sa-3.jpg",
+        ],
+        technologies: ["Tauri", "Rust", "Svelte", "TypeScript", "SQLite"],
+        features: [
+            "Rich previews: highlighted code, links, color swatches, rich text, images and files",
+            "Global shortcut (⌘⇧V / Ctrl+Shift+V) that pastes into the app you were using",
+            "Keyboard first: ↵ paste, ⇧↵ plain text, ⌘1–9 quick paste, Space to enlarge",
+            "Search plus Text / Images / Files / Pinned filters",
+            "Panel on any edge or in the center, as cards or compact rows",
+            "Pins that survive clearing the history",
+            "Skips password-manager entries; ignore list and pause capture",
+            "Native installers for macOS, Windows and Linux with in-app updates"
+        ],
+        challenges: [
+            "Per-OS clipboard code for rich text and file lists (NSPasteboard, Win32 CF_HTML/CF_HDROP, X11 targets)",
+            "Simulating the paste keystroke and handing focus back to the previous app",
+            "Opening the panel in under 100 ms even with a full history",
+            "Clipboard watching and global shortcuts under Wayland's restrictions"
+        ],
+        role: "Solo Developer",
+        duration: "2026",
+        liveUrl: "https://artfred16.github.io/releases/satchel/"
     },
 ];
