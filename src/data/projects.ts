@@ -343,12 +343,12 @@ export const projects: (Project & {
         title: "Monieover — Quick Money Sheets",
         description: "Cross-platform (iOS + Android) Expo app for jotting down money fast: quick + and − lines with a note that add up to a live balance, organized into folders and tags, autosaved on-device.",
         longDescription: "Monieover (\"the money left over\") is a phone app for jotting down money as quickly as you'd type into a spreadsheet. Each sheet is a two-column list of amounts and descriptions that adds up to a live balance, with In and Out totals right under the last line. Entry is spreadsheet-style: there's always a blank row at the end, Enter moves from amount to description to the next row, typing \"-\" makes a line negative, and a new row copies the sign of the row above. Nothing ever needs saving: every keystroke is autosaved, and empty sheets are discarded. Sheets live in coloured folders (General, Household and Lending to start, with one-tap suggestions for more) and can carry any number of coloured tags. The home screen shows recent sheets, folders and tags, with search by title. A Lending sheet works as an IOU tracker: the balance is what's still owed. The app follows each platform's conventions (Material icons and a floating action button on Android, Notes-style header buttons on iOS), supports light, dark and system themes, and guards against data loss: deleting a sheet asks first, each sheet can be set to Ask first, Quick or Locked for deleting lines, and every line delete can be undone. It's built for Filipino users, with ₱ as the default currency.",
-        image: "/images/mo-1.png",
+        image: "/images/mo-cover.png",
         gallery: [
+            "/images/mo-cover.png",
             "/images/mo-1.png",
             "/images/mo-2.png",
             "/images/mo-3.png",
-            "/images/mo-4.png",
         ],
         technologies: ["React Native", "Expo", "TypeScript", "Expo Router", "SQLite"],
         features: [
@@ -378,8 +378,9 @@ export const projects: (Project & {
         title: "Satchel — Clipboard Manager",
         description: "Cross-platform (macOS, Windows, Linux) desktop clipboard manager built with Tauri 2 and Svelte 5: everything you copy, one shortcut away, with rich previews for code, links, colors, rich text, images and files.",
         longDescription: "Satchel is a desktop clipboard history manager for macOS (Apple Silicon and Intel), Windows and Linux, built with a Rust core on Tauri 2 and a Svelte 5 interface. It keeps everything you copy and shows it with real previews: syntax-highlighted code, link chips, color swatches, sanitized rich text (HTML and RTF), image thumbnails with dimensions and size, and files with their system icons. Press ⌘⇧V (Ctrl+Shift+V on Windows and Linux), pick an item, and Satchel puts it back on the clipboard, returns focus to the app you were using and pastes it for you. It's keyboard first: Enter pastes in the original format, Shift+Enter pastes as plain text, ⌘1–9 paste the first nine items, and Space enlarges a preview. The panel can sit on any edge of the screen or float in the center, as large cards or compact rows with a preview pane. History is searchable with SQLite full-text search, filterable by Text, Images, Files or Pinned, and pinned items are never evicted. Privacy is built in: history stays on the machine, entries that password managers mark as concealed are skipped, apps can be ignored, and the only network call is an optional daily update check. Installers for every platform (.dmg, .msi/.exe, .AppImage, .deb) are built in CI on each tagged release.",
-        image: "/images/sa-1.jpg",
+        image: "/images/sa-cover.png",
         gallery: [
+            "/images/sa-cover.png",
             "/images/sa-1.jpg",
             "/images/sa-2.jpg",
             "/images/sa-3.jpg",
