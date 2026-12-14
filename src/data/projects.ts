@@ -321,8 +321,8 @@ export const projects: (Project & {
         image: "/images/ws-cover.png",
         gallery: [
             "/images/ws-cover.png",
-            "/images/ws-1.png",
-            "/images/ws-2.png",
+            "/images/ws-shots-1.png",
+            "/images/ws-shots-2.png",
         ],
         technologies: ["React Native", "Expo", "TypeScript", "Skia", "Reanimated"],
         features: [
