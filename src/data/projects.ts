@@ -416,4 +416,38 @@ export const projects: (Project & {
         duration: "2026",
         liveUrl: "https://artfred16.github.io/releases/satchel/"
     },
+    {
+        id: 13,
+        year: 2026,
+        slug: "chatabby",
+        title: "Chatabby — Messenger & WhatsApp Desktop App",
+        description: "Mac desktop app built with Electron, Svelte 5 and TypeScript that keeps several Messenger and WhatsApp accounts side by side, with video calls that shrink to a floating window.",
+        longDescription: "Meta retired the Messenger desktop app in December 2025, so I built Chatabby: a home for chats outside the browser. A Slack-style rail holds as many Messenger and WhatsApp accounts as you like, each in its own isolated session with its own unread badge and notifications. When you look away from a Messenger video call, its window shrinks to a floating video that stays on top, in the size you choose, and expands again with a click, all without the call reconnecting. You can pick the camera, microphone and speaker, and change them in the middle of a call; share a screen or a single window; take a screenshot and paste it into the chat; and mute from any app with a shortcut. It wraps each service's official website, has no server and no tracking, and isn't affiliated with Meta or WhatsApp.",
+        image: "/images/ch-cover.png",
+        gallery: [
+            "/images/ch-cover.png",
+            "/images/ch-1.jpg",
+            "/images/ch-2.jpg",
+            "/images/ch-3.jpg",
+        ],
+        technologies: ["Electron", "Svelte", "TypeScript", "WebRTC"],
+        features: [
+            "Several Messenger and WhatsApp accounts in one window, each signed in separately",
+            "Floating video calls: small, medium, large or any custom size",
+            "Camera, microphone and speaker switching during a call",
+            "Screen and window sharing with a built-in picker",
+            "Screenshots that paste straight into the chat",
+            "Per-account badges, notifications and mute, plus Do Not Disturb",
+            "Global mute shortcut, menu bar icon and ⌘1–9 account switching"
+        ],
+        challenges: [
+            "Replacing live WebRTC tracks mid-call while keeping the page's own mute button truthful",
+            "Turning a call window into a floating video without reconnecting the call",
+            "Isolating accounts while keeping background ones receiving messages",
+            "Testing calls automatically with simulated devices and a local peer connection"
+        ],
+        role: "Solo Developer",
+        duration: "2026",
+        liveUrl: "https://artfred16.github.io/releases/chatabby/"
+    },
 ];
