@@ -421,7 +421,7 @@ export const projects: (Project & {
         year: 2026,
         slug: "chatabby",
         title: "Chatabby — Messenger & WhatsApp Desktop App",
-        description: "Mac desktop app built with Electron, Svelte 5 and TypeScript that keeps several Messenger and WhatsApp accounts side by side, with video calls that shrink to a floating window.",
+        description: "Desktop app for Mac, Windows and Linux built with Electron, Svelte 5 and TypeScript that keeps several Messenger and WhatsApp accounts side by side, with video calls that shrink to a floating window.",
         longDescription: "Meta retired the Messenger desktop app in December 2025, so I built Chatabby: a home for chats outside the browser. A Slack-style rail holds as many Messenger and WhatsApp accounts as you like, each in its own isolated session with its own unread badge and notifications. When you look away from a Messenger video call, its window shrinks to a floating video that stays on top, in the size you choose, and expands again with a click, all without the call reconnecting. You can pick the camera, microphone and speaker, and change them in the middle of a call; share a screen or a single window; take a screenshot and paste it into the chat; and mute from any app with a shortcut. It wraps each service's official website, has no server and no tracking, and isn't affiliated with Meta or WhatsApp.",
         image: "/images/ch-cover.png",
         gallery: [
