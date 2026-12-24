@@ -450,4 +450,38 @@ export const projects: (Project & {
         duration: "2026",
         liveUrl: "https://artfred16.github.io/releases/chatabby/"
     },
+    {
+        id: 14,
+        year: 2026,
+        slug: "purraoke",
+        title: "Purraoke — Karaoke App for TV, Phone & Desktop",
+        description: "Karaoke app for Google TV, Android, Mac, Windows and Linux built from one Kotlin codebase, with a shared queue, search while a song plays, and phones as remotes through a QR code.",
+        longDescription: "Purraoke turns any screen in the room into a karaoke machine where everyone gets a turn. It searches and plays karaoke videos from the web, and keeps the current song on screen while you look for the next one. Friends scan a QR code and add, skip or remove songs from their own phone's browser, on Android or iPhone, with nothing to install: the app runs a small web server on the home Wi-Fi and keeps every phone up to date live. One Kotlin codebase serves Google TV, Android phones and tablets, and computers, with a layout for each: large focusable cards for a TV remote, touch controls for phones, and mouse and keyboard shortcuts for desktops. The queue survives closing the app, and a stopped song resumes where it left off. This is a personal project for home use and is not available for download.",
+        image: "/images/pu-cover.png",
+        gallery: [
+            "/images/pu-cover.png",
+            "/images/pu-1.jpg",
+            "/images/pu-2.jpg",
+            "/images/pu-3.jpg",
+            "/images/pu-4.jpg",
+            "/images/pu-5.jpg",
+        ],
+        technologies: ["Kotlin", "Compose Multiplatform", "Android TV", "Ktor", "Media3", "libmpv"],
+        features: [
+            "Search and queue songs without stopping the one that is playing",
+            "Phones join by QR code and control the shared queue from the browser",
+            "Separate layouts for TV remote, touch, and mouse and keyboard",
+            "Song suggestions based on what is playing and queued",
+            "Queue and position kept when the app closes",
+            "Five color themes that the phone page follows"
+        ],
+        challenges: [
+            "Sharing the queue, screens and phone remote between Android and three desktop systems",
+            "Drawing libmpv video frames inside a Compose window so panels can sit on top",
+            "Keeping many phones in sync with live updates and clean reconnects",
+            "Building Windows and Linux installers from a Mac"
+        ],
+        role: "Solo Developer",
+        duration: "2026"
+    },
 ];
