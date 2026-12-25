@@ -484,4 +484,38 @@ export const projects: (Project & {
         role: "Solo Developer",
         duration: "2026"
     },
+    {
+        id: 15,
+        year: 2026,
+        slug: "pawnorama",
+        title: "Pawnorama — Live Wallpaper App for Mac",
+        description: "Native macOS app in Swift and SwiftUI that plays live wallpapers behind the desktop icons, with a gallery of painted cat scenes that needs no server, and support for videos, GIFs and web pages.",
+        longDescription: "Pawnorama brings the Mac desktop to life: a cat naps by the fire, koi drift past, rain falls on a lantern-lit street, all behind the icons. It lives in the menu bar and pauses by itself when a window covers the desktop, when the screen is locked and in Low Power Mode. The gallery is a plain list on GitHub Pages, so new wallpapers reach everyone without an app update or a server, and every download is checked before it is used. Anyone can publish a gallery of their own the same way, with a guide inside the app. The wallpapers are painted with an AI image model running on my own Mac, then animated in Python into seamless 20-second loops. No accounts, no ads and no tracking.",
+        image: "/images/pw-cover.png",
+        gallery: [
+            "/images/pw-cover.png",
+            "/images/pw-1.jpg",
+            "/images/pw-2.jpg",
+            "/images/pw-3.jpg",
+            "/images/pw-4.jpg",
+        ],
+        technologies: ["Swift", "SwiftUI", "AppKit", "AVFoundation", "Python", "PyTorch"],
+        features: [
+            "Live wallpapers behind the desktop icons, with one for all monitors or one for each",
+            "Gallery with cat, city and nature scenes, updated without a new app version",
+            "Your own videos, GIFs and web pages",
+            "Pauses when the desktop is covered, locked or saving power",
+            "Galleries made by other people, added by address",
+            "Matching still picture, so the menu bar and desktop agree"
+        ],
+        challenges: [
+            "Keeping playback light: about 4% of one processor core for a 2880x1620 video",
+            "Knowing when the desktop is really hidden, so nothing plays unseen",
+            "Making every movement repeat exactly, so a loop has no visible jump",
+            "Reading lists made by strangers safely, with clear reasons when an entry can't be used"
+        ],
+        role: "Solo Developer",
+        duration: "2026",
+        liveUrl: "https://artfred16.github.io/releases/pawnorama/"
+    },
 ];
