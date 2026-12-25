@@ -1,3 +1,7 @@
+import { projects } from "@/data/projects.ts";
+
+const sideProjectCount = projects.filter((p) => p.kind === "side").length;
+
 export default function Hero() {
   return (
     <section id="home" className="min-h-screen flex items-center justify-center pt-20 px-6">
@@ -32,7 +36,7 @@ export default function Hero() {
             </div>
             
             <p className="text-lg text-slate-300 leading-relaxed">
-              Experienced Laravel and Vue.js developer based in the Philippines, focused on building scalable web applications that solve real business problems. Passionate about modern web technologies and shipping side projects fast.
+              Experienced Laravel and Vue.js developer based in the Philippines, focused on building scalable web applications that solve real business problems. Outside work, I make and release my own apps with AI-assisted development: {sideProjectCount} so far, for desktop, mobile and Chrome.
             </p>
             
             <div className="flex flex-wrap gap-4">
@@ -57,6 +61,17 @@ export default function Hero() {
                 className="btn-secondary"
               >
                 Get In Touch
+              </button>
+              <button
+                onClick={() => {
+                  const element = document.getElementById("side-projects");
+                  if (element) {
+                    element.scrollIntoView({ behavior: "smooth" });
+                  }
+                }}
+                className="btn-secondary"
+              >
+                See My Apps
               </button>
             </div>
             
@@ -128,7 +143,7 @@ export default function Hero() {
                 <span className="text-slate-400">,</span>
               </div>
               <div className="ml-16">
-                <span className="text-ocean-success">'Vibe Coding'</span>
+                <span className="text-ocean-success">'TypeScript'</span>
                 <span className="text-slate-400">,</span>{" "}
                 <span className="text-ocean-success">'AI-Assisted Dev'</span>
               </div>

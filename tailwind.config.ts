@@ -1,5 +1,10 @@
 import type { Config } from "tailwindcss";
 
+// The theme colors are full CSS colors in variables (e.g. hsl(199, 89%, 60%)), which Tailwind can't make
+// transparent on its own. Mixing with transparent lets classes like bg-ocean-primary/15 work.
+const withAlpha = (variable: string) =>
+  `color-mix(in srgb, var(${variable}) calc(<alpha-value> * 100%), transparent)`;
+
 export default {
   darkMode: ["class"],
   content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
@@ -52,18 +57,18 @@ export default {
           "5": "var(--chart-5)",
         },
         ocean: {
-          dark: "var(--ocean-dark)",
-          surface: "var(--ocean-surface)",
-          "surface-variant": "var(--ocean-surface-variant)",
-          outline: "var(--ocean-outline)",
-          primary: "var(--ocean-primary)",
-          secondary: "var(--ocean-secondary)",
-          tertiary: "var(--ocean-tertiary)",
-          accent: "var(--ocean-accent)",
-          warning: "var(--ocean-warning)",
-          error: "var(--ocean-error)",
-          success: "var(--ocean-success)",
-          info: "var(--ocean-info)",
+          dark: withAlpha("--ocean-dark"),
+          surface: withAlpha("--ocean-surface"),
+          "surface-variant": withAlpha("--ocean-surface-variant"),
+          outline: withAlpha("--ocean-outline"),
+          primary: withAlpha("--ocean-primary"),
+          secondary: withAlpha("--ocean-secondary"),
+          tertiary: withAlpha("--ocean-tertiary"),
+          accent: withAlpha("--ocean-accent"),
+          warning: withAlpha("--ocean-warning"),
+          error: withAlpha("--ocean-error"),
+          success: withAlpha("--ocean-success"),
+          info: withAlpha("--ocean-info"),
         },
         sidebar: {
           DEFAULT: "var(--sidebar-background)",

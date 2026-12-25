@@ -1,0 +1,91 @@
+import { Experience } from "@/lib/types";
+
+// Newest first. `projects` lists the slugs (src/data/projects.ts) of the work shown for each role.
+export const experiences: Experience[] = [
+  {
+    id: 8,
+    title: "Independent App Developer",
+    company: "Side projects, outside work",
+    period: "2026 - Present",
+    description: "Making and releasing my own apps outside work with AI-assisted development: desktop apps for Mac, Windows and Linux, phone, tablet and TV apps, and Chrome extensions, each released with its own download page.",
+    technologies: ["AI-Assisted Dev", "Claude Code", "TypeScript", "Tauri", "Electron", "Svelte", "React Native", "Expo", "Kotlin", "Swift", "Chrome Extensions"],
+    icon: "fas fa-rocket",
+    color: "bg-ocean-secondary",
+    projects: ["scratchpawd", "pawnorama", "purraoke", "chatabby", "satchel", "monieover", "whisker-shutter", "meowdo", "tabbyshot", "catsnip"],
+  },
+  {
+    id: 1,
+    title: "Full Stack Developer",
+    company: "SimplyEarth",
+    period: "May 2023 - Present",
+    description: "Providing ongoing maintenance and support for e-commerce and inventory management systems. Leveraging analytical tools to monitor sales performance and implement optimization strategies.",
+    technologies: ["Laravel", "Vue.js", "Tailwind", "PostgreSQL", "Analytics", "Livewire", "Filament", "Inertia.js", "Figma"],
+    icon: "fas fa-briefcase",
+    color: "bg-ocean-error",
+    projects: ["simply-earth-store", "nature-packaged-erp", "small-town-ev-admin"],
+  },
+  {
+    id: 2,
+    title: "Full Stack Developer (Contract)",
+    company: "Solgen Power",
+    period: "October 2022 - April 2023",
+    description: "Created and optimized mobile applications using Vue.js and Ionic framework. Designed optimized queries in Laravel and maintained comprehensive test cases.",
+    technologies: ["Laravel", "Vue.js", "Ionic", "PHP", "TypeScript", "Laravel Nova", "Jira", "Figma"],
+    icon: "fas fa-code",
+    color: "bg-ocean-primary",
+    projects: ["beacon-mobile-app"],
+  },
+  {
+    id: 3,
+    title: "Web Developer / Consultant",
+    company: "SimplyEarth",
+    period: "September 2021 - 2022",
+    description: "Provided maintenance and support for e-commerce platform. Implemented new features for market expansion and integrated analytical tools for data-driven decisions.",
+    technologies: ["Laravel", "Vue.js", "Analytics", "Wordpress", 'Divi'],
+    icon: "fas fa-chart-line",
+    color: "bg-ocean-success",
+    projects: ["simply-earth-store", "natural-creator-school"],
+  },
+  {
+    id: 4,
+    title: "Front End Developer",
+    company: "TreatAnyone Inc",
+    period: "February 2020 - October 2022",
+    description: "Designed tailored software applications for clinical specialists. Created intuitive front-end workflows and integrated APIs using GraphQL for healthcare settings.",
+    technologies: ["Angular", "GraphQL", "JavaScript", "TypeScript", "RxJS", "Jira"],
+    icon: "fas fa-heartbeat",
+    color: "bg-ocean-secondary",
+    projects: ["treat-anyone-app"],
+  },
+  {
+    id: 5,
+    title: "Full Stack Developer",
+    company: "Aunicaj Int. Trading Corp",
+    period: "February 2017 - February 2020",
+    description: "Designed custom software applications and deployed robust online services using RESTful APIs. Engineered third-party integrations for payments, e-loading, and ticketing systems.",
+    technologies: ["Laravel", "PHP", "REST/SOAP", "MySQL", "Vue.js", "NuxtJS", "Redis", "Docker", "Bugsnag", "jQuery", "Sass", "Bitbucket", "Jira"],
+    icon: "fas fa-globe",
+    color: "bg-ocean-tertiary",
+    projects: ["aunicaj-pay"]
+  },
+  {
+    id: 6,
+    title: "Part-time IT Instructor",
+    company: "ISI, CLSU",
+    period: "January 2016 - December 2016",
+    description: "Introduced programming concepts and guided students through C/C++, Java OOP principles, and PHP web development. Taught Management Information Systems concepts.",
+    technologies: ["C/C++", "Java", "PHP"],
+    icon: "fas fa-chalkboard-teacher",
+    color: "bg-ocean-warning"
+  },
+  {
+    id: 7,
+    title: "Associate Software Engineer",
+    company: "TORO.IO",
+    period: "May 2015 - October 2015",
+    description: "Utilized Java programming and Groovy framework to develop production-grade API libraries. Created online implementations and maintained production libraries.",
+    technologies: ["Java", "Groovy", "REST/SOAP", "PostgreSQL", "Maven"],
+    icon: "fas fa-graduation-cap",
+    color: "bg-ocean-error"
+  }
+];

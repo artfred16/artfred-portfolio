@@ -22,9 +22,16 @@ export const languages = [
   { name: "Ionic", icon: "fas fa-mobile-alt", color: "text-blue-500", url: "https://ionicframework.com", imageIcon: "https://cdn.iconscout.com/icon/free/png-256/free-ionic-logo-icon-download-in-svg-png-gif-file-formats--technology-social-media-company-brand-vol-4-pack-logos-icons-2945013.png" },
   { name: "Filament", icon: "fas fa-lightbulb", color: "text-amber-500", url: "https://filamentphp.com", imageIcon: "https://cdn.simpleicons.org/filament" },
   { name: "GraphQL", icon: "fas fa-hexagon-nodes", color: "text-pink-500", url: "https://graphql.org", imageIcon: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/GraphQL_Logo.svg/500px-GraphQL_Logo.svg.png" },
-  { name: "Alpine.js", icon: "fas fa-diamond", color: "text-cyan-500", url: "https://alpinejs.dev", imageIcon: "https://archive.org/download/github.com-alpinejs-alpine_-_2021-01-02_20-48-13/cover.jpg" },
+  { name: "Alpine.js", icon: "fas fa-diamond", color: "text-cyan-500", url: "https://alpinejs.dev", imageIcon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/alpinejs/alpinejs-original.svg" },
   { name: "NPM", icon: "fab fa-npm", color: "text-red-500", url: "https://www.npmjs.com/" },
   { name: "RxJS", icon: "fab fa-npm", color: "text-red-500", url: "https://rxjs.dev/", imageIcon: "https://rxjs.dev/generated/images/marketing/home/Rx_Logo-512-512.png" },
+  { name: "Svelte", icon: "fas fa-fire", color: "text-orange-500", url: "https://svelte.dev", imageIcon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg" },
+  { name: "React Native", icon: "fab fa-react", color: "text-sky-400", url: "https://reactnative.dev", imageIcon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+  { name: "Kotlin", icon: "fab fa-android", color: "text-violet-400", url: "https://kotlinlang.org", imageIcon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg" },
+  { name: "Swift", icon: "fab fa-swift", color: "text-orange-500", url: "https://www.swift.org", imageIcon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swift/swift-original.svg" },
+  { name: "Tauri", icon: "fas fa-window-maximize", color: "text-amber-400", url: "https://tauri.app", imageIcon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tauri/tauri-original.svg" },
+  { name: "Rust", icon: "fab fa-rust", color: "text-orange-500", url: "https://www.rust-lang.org", imageIcon: "https://cdn.simpleicons.org/rust/f74c00" },
+  { name: "Electron", icon: "fas fa-atom", color: "text-cyan-400", url: "https://www.electronjs.org", imageIcon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/electron/electron-original.svg" },
 ];
 
 export const tools = [
@@ -43,7 +50,7 @@ export const tools = [
   { name: "Laravel Telescope", icon: "fab fa-laravel", color: "text-purple-600", url: "https://github.com/laravel/telescope", imageIcon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAADQ0lEQVRYCbVXXXLaMBCWaGfIW+kNdIPCS9v0BeUEhRMEThByAuAEDSconCDkBJiX/jxBTxDfoDwm04mVb72WbbBkTIGdEZJ3V7ufdlc/SFGRtF41hHjqCCHbaE0hjMJU8GLa4HeNFoK/FOJiHgQt4u0luU9D659KiDc3QkQ96FqH+6aRfAow4yC4DOnDR14AvOJ/Qzge+CZX48tREHwa+3SdAHjVcoFJyjfxQH6IaFy5olEAcAbnFqsTRM1KqT/SORXdFC1Ec5FC8S7YRyZOAXDOjwo7Cu5zH05uM/OFUQKCdhRTCkAIKrhjcm4oAqAo6fnL8auEeCZfMcUAOCy+apdrq1zeWwDeFOSnD2wqkgjIFFFeC5XbxxZqgTfZ5he+wiD4MicuV7qZFTQKDDkgVo1zL3r0UaR0Ve92ZAizGRNAbnUCmRJA9FALXZZFtxCEqTAbXJNviVD0oPw94++OKAWmuc2NHrDizjbP/+X3Yfpv4bztn0qSXefEq7VhVNMIhPAXj1uO7BOA1xrQwVFuYuXtH9lGDdDFcjDBKG3ZuD1q/etb3oLWv4eo9L8sN/fuRcQzmgAQ32r5+f8zpqrWNJFXbkY0rkCKdgGF6BSk2AiFvTI1km1YacIGWmElzQOUUISCDFeJArZdfcq5dXmQQ61/wE7t2l1wrjligwjI0CkqMCNUe+krR8E5itG1awrGLCMEgOiP/SrpAwBds5wOoJPRes9BREfx5dTljqv9+RGyKulzmQDP9AGArkavoTmUHvAmXAfBxzgCyQHTAR/zKOQF2oAzR9NoCq2E6u9rSV5nHi04omM6Wtl9DrAr5jmdw4xp8bsgvh8IjI+m5Bs1QGTuuC/9VYnU9h7li9gpL6yswLmWpLWC45RA3NhvRw+5XALsvUOWZ82hM0Havpa8qCeI0oAm5QDEtYDwCkWCM1KI8wRp4i2dpIAeEsQwV3AMhbMRbNPzPDtPUgDkkq/Vly6GUDw5weZLd/fqTlOQd4eKV8jOAjz0J6GQV158N2xFwLpilPE2QjEdTbBBOS86J8vOCORdcjTECKq4ZCoT6knMsOo7n2NraS8Aq5idgELjBPwA4wqyRiKHQ9rzZo22POTv+Suv7yMtDTWEQwAAAABJRU5ErkJggg==" },
   { name: "Vite", icon: "fas fa-bolt-lightning", color: "text-yellow-400", url: "https://vite.dev/", imageIcon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg" },
   { name: "Cloudflare", icon: "fab fa-cloudflare", color: "text-orange-500", url: "https://www.cloudflare.com/" },
-  { name: "Ubuntu", icon: "fab fa-ubuntu", color: "text-orange-600", url: "https://www.cloudflare.com/" },
+  { name: "Ubuntu", icon: "fab fa-ubuntu", color: "text-orange-600", url: "https://ubuntu.com/" },
   { name: "Git", icon: "fab fa-git-alt", color: "text-orange-500", url: "https://git-scm.com/" },
   { name: "Wordpress", icon: "fab fa-w", color: "text-indigo-500", url: "https://wordpress.com/", imageIcon: "https://cdn-icons-png.flaticon.com/512/174/174881.png" },
   { name: "Divi", icon: "fab fa-asterisk", color: "text-violet-500", url: "https://www.elegantthemes.com/gallery/divi/", imageIcon: "https://www.liblogo.com/img-logo/max/di2656d517-divi-logo-divi-theme-logo-plansource.png" },
@@ -51,4 +58,23 @@ export const tools = [
   { name: "Claude", icon: "fas fa-robot", color: "text-orange-400", url: "https://claude.ai", imageIcon: "https://cdn.simpleicons.org/claude" },
   { name: "Claude Code", icon: "fas fa-terminal", color: "text-orange-400", url: "https://www.anthropic.com/claude-code", imageIcon: "https://cdn.simpleicons.org/claudecode" },
   { name: "AI-Assisted Dev", icon: "fas fa-wand-magic-sparkles", color: "text-fuchsia-400", url: "https://www.anthropic.com/claude-code" },
+];
+
+export type Tech = (typeof languages)[number];
+
+const byName = new Map([...languages, ...tools].map((t) => [t.name, t] as const));
+const pick = (...names: string[]) => names.map((n) => {
+  const tech = byName.get(n);
+  if (!tech) throw new Error(`Tech Stack group lists "${n}", which is not in languages or tools`);
+  return tech;
+});
+
+// Grouped the way hiring managers scan a stack: by the layer of the work.
+export const techGroups: { title: string; icon: string; items: Tech[] }[] = [
+  { title: "Backend", icon: "fas fa-server", items: pick("Laravel", "PHP", "Livewire", "Filament", "Inertia.js", "Laravel Nova", "Laravel Horizon", "Laravel Telescope", "GraphQL") },
+  { title: "Frontend", icon: "fas fa-display", items: pick("Vue.js", "Nuxt.js", "React", "Angular", "Svelte", "TypeScript", "JavaScript", "HTML5", "CSS3", "TailwindCSS", "Sass", "Bootstrap", "jQuery", "Alpine.js", "RxJS", "Vite") },
+  { title: "Mobile & Desktop", icon: "fas fa-mobile-screen", items: pick("React Native", "Expo", "Ionic", "Kotlin", "Swift", "Tauri", "Rust", "Electron") },
+  { title: "Databases & Caching", icon: "fas fa-database", items: pick("MySQL", "PostgreSQL", "MSSQL", "SQLite", "Redis") },
+  { title: "DevOps & Hosting", icon: "fas fa-cloud", items: pick("Docker", "Laravel Forge", "Envoyer", "Cloudflare", "Ubuntu", "Git", "Github", "Bitbucket", "Bugsnag", "NPM") },
+  { title: "Tools & AI", icon: "fas fa-wand-magic-sparkles", items: pick("Claude", "Claude Code", "AI-Assisted Dev", "Figma", "Jira", "Zapier", "Wordpress", "Divi") },
 ];

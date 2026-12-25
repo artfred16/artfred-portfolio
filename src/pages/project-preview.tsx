@@ -178,6 +178,20 @@ export default function ProjectPreview() {
                 </div>
               </div>
 
+              {/* Tools found in the project's repo */}
+              {project.tools && project.tools.length > 0 && (
+                <div className="bg-ocean-surface rounded-lg p-6 border border-ocean-outline">
+                  <h3 className="text-xl font-semibold mb-4">Tools & Infrastructure</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tools.map((tool) => (
+                      <span key={tool} className="px-3 py-1 rounded-full text-sm bg-slate-700/50 text-slate-300">
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Actions */}
               <div className="bg-ocean-surface rounded-lg p-6 border border-ocean-outline">
                 <h3 className="text-xl font-semibold mb-4">Project Links</h3>

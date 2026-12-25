@@ -14,6 +14,7 @@ export interface Experience {
   technologies: string[];
   icon: string;
   color: string;
+  projects?: string[];
 }
 
 export interface Project {

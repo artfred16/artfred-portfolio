@@ -36,7 +36,7 @@ export default function Footer() {
         
         <div className="mt-8 pt-8 border-t border-ocean-outline text-center">
           <p className="text-slate-400">
-            <span className="font-mono text-sm">© 2024 Artfred Dela Cruz. All rights reserved.</span>
+            <span className="font-mono text-sm">© {new Date().getFullYear()} Artfred Dela Cruz. All rights reserved.</span>
           </p>
           <p className="text-slate-500 font-mono text-sm mt-2">
             Built with <span className="text-laravel-red">♥</span> using Laravel principles

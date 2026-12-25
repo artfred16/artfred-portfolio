@@ -6,13 +6,18 @@ export const projects: (Project & {
     challenges: string[];
     gallery: string[];
     role: string;
+    kind: "client" | "side";
+    /** Tools and infrastructure found in the project's own repo; shown on its page, not on the card. */
+    tools?: string[];
     year: number;
     duration?: string;
 })[] = [
     {
         id: 1,
         year: 2023,
+        kind: "client",
         slug: "simply-earth-store",
+        tools: ["Laravel Nova", "Laravel Horizon", "Redis", "Bugsnag", "Vite", "Sass", "jQuery", "TypeScript", "Nuxt.js", "Docker", "Cloudflare", "Envoyer", "Laravel Forge", "Zapier", "Git", "Github", "NPM", "Claude Code", "Laravel Telescope", "Alpine.js", "Claude"],
         title: "Simply Earth Store",
         description: "Full-featured e-commerce platform with subscription management, inventory tracking, and comprehensive analytics dashboard. Built with Laravel backend and Vue.js frontend for optimal performance.",
         longDescription: "SimplyEarth is a comprehensive e-commerce platform specializing in essential oils and wellness products. The platform features a sophisticated subscription management system that handles recurring orders, inventory tracking with real-time updates, and a comprehensive analytics dashboard for business intelligence. The system processes thousands of orders monthly and integrates with multiple payment gateways, shipping providers, and marketing automation tools. Built with Laravel for robust backend functionality and Vue.js for dynamic frontend interactions, the platform delivers exceptional performance and user experience.",
@@ -40,13 +45,15 @@ export const projects: (Project & {
             "Integration with multiple third-party services"
         ],
         role: "Full Stack Developer",
-        duration: "May 2023 - Present",
+        duration: "September 2021 - Present",
         liveUrl: "https://simplyearth.com"
     },
     {
         id: 2,
         year: 2024,
+        kind: "client",
         slug: "nature-packaged-erp",
+        tools: ["Laravel Horizon", "Redis", "Bugsnag", "TailwindCSS", "Vite", "Docker", "Cloudflare", "Laravel Forge", "Git", "Github", "NPM", "Claude Code"],
         title: "Nature Packaged ERP (Simply Earth)",
         description: "Nature Packaged ERP is a Laravel and Filament-based system for managing inventory, building products with BOM, and syncing stock with external platforms—built for efficient, scalable operations.",
         longDescription: "Nature Packaged ERP is a Laravel and Filament-based enterprise system designed to streamline inventory and production processes for natural product businesses. It enables efficient tracking of inventory, supports product assembly using Bills of Materials (BOM), and ensures stock levels stay accurate through seamless syncing with external platforms. The system is built for flexibility, scalability, and smooth backend operations.",
@@ -57,7 +64,7 @@ export const projects: (Project & {
             "/images/np-form.png",
             "/images/np-mobile.png"
         ],
-        technologies: ["Laravel", "Filament", "PosgreSQL", "PHP", "MSSQL", "Livewire"],
+        technologies: ["Laravel", "Filament", "PostgreSQL", "PHP", "MSSQL", "Livewire"],
         features: [
             "Inventory Management",
             "Bill of Materials (BOM)",
@@ -76,7 +83,9 @@ export const projects: (Project & {
     {
         id: 3,
         year: 2025,
+        kind: "client",
         slug: "small-town-ev-admin",
+        tools: ["Inertia.js", "Vue.js", "TailwindCSS", "Vite", "Bugsnag", "Docker", "Git", "Github", "NPM", "Alpine.js"],
         title: "Small Town EV Admin",
         description: "Admin dashboard for managing EV products, inventory, customer reservations, warranty processing, and supplier-managed items. Built to streamline backend operations and support efficient electric vehicle retail and logistics workflows.",
         longDescription: "The Small Town EV Admin Page is a backend management system built with Laravel, Filament, and Livewire. It provides administrators with powerful tools to manage electric vehicle products and inventory, reserve carts for customers, process warranties, and handle supplier-based products efficiently. Designed to support a growing EV business, the platform streamlines operations with a clean and user-friendly interface. PostgreSQL is used for robust data handling, ensuring high performance and reliability.",
@@ -106,8 +115,10 @@ export const projects: (Project & {
     {
         id: 4,
         year: 2021,
+        kind: "client",
         title: "Natural Creator School",
         slug: "natural-creator-school",
+        tools: ["Git", "Github"],
         description: "Educational platform for essential oil creators, built with WordPress and Divi for a user-friendly learning experience.",
         longDescription: "Natural Creator School is an educational website built using WordPress and the Divi theme by Elegant Themes. It serves as an online learning platform tailored for essential oil enthusiasts and influencers. The site features a clean, responsive design, custom landing pages, course content structure, and intuitive navigation to enhance the learning experience. It supports blog posts, video embeds, and sign-up flows to onboard new creators into the Simply Earth ecosystem.",
         image: "/images/nc-cover.png",
@@ -137,7 +148,9 @@ export const projects: (Project & {
     {
         id: 5,
         year: 2022,
+        kind: "client",
         slug: "beacon-mobile-app",
+        tools: ["Laravel Nova", "Laravel Horizon", "GraphQL", "Redis", "PostgreSQL", "TailwindCSS", "TypeScript", "Sass", "Docker", "Git", "Github", "NPM"],
         title: "Beacon Mobile App",
         description: "Mobile marketing app for Solgen with rankings, team stats, video training, and real-time updates.",
         longDescription: "Beacon is a cross-platform mobile application built for Solgen’s marketing team to track performance, access training materials, and stay engaged. Developed using Vue.js, Ionic, and Capacitor for the frontend and powered by a Laravel backend, the app delivers a native-like experience on both iOS and Android. Users can view their current rankings, monitor team performance, and access structured video courses. The app also features a built-in calendar for events, real-time notifications, and a leaderboard to encourage motivation and team engagement. Designed to enhance productivity and training among Solgen’s sales force, Beacon brings together learning, metrics, and communication in one seamless platform.",
@@ -168,7 +181,9 @@ export const projects: (Project & {
     {
         id: 6,
         year: 2020,
+        kind: "client",
         slug: "treat-anyone-app",
+        tools: ["RxJS", "Sass", "Jira", "Git", "Github", "NPM"],
         title: "TreatAnyone App",
         description: "Web application for mental health professionals to manage consultations, scheduling, referrals, and reports.",
         longDescription: "TreatAnyone is a feature-rich web application designed for mental health practitioners to manage every aspect of their practice in one place. Built using Angular, TypeScript, GraphQL, and Bootstrap, the platform offers a modern and responsive interface that simplifies day-to-day operations for clinics and solo practitioners. Key features include consultation tracking, appointment scheduling, staff and referral management, and the ability to generate detailed clinical reports. The system also allows seamless internal collaboration and improves patient care workflows by integrating essential administrative and clinical tools. The use of GraphQL ensures efficient data fetching and updates, while Angular and Bootstrap provide a dynamic and mobile-friendly user experience.",
@@ -198,7 +213,9 @@ export const projects: (Project & {
     {
         id: 7,
         year: 2026,
+        kind: "side",
         slug: "catsnip",
+        tools: ["Git", "Github", "Claude Code"],
         title: "Catsnip — Screenshot & Annotate",
         description: "Privacy-first Chrome extension (Manifest V3) to capture any region — inside or outside the browser — then crop, annotate with numbered steps, OCR, copy, and save. Everything stays on your device.",
         longDescription: "Catsnip is a Manifest V3 Chrome extension for capturing and marking up anything on screen. It offers four capture modes — drag a region, the visible tab, a full scrollable page (scroll-and-stitch), or any display or app window via the OS picker, even with the browser hidden. The built-in editor lets you crop and annotate with arrows, shapes, freehand pen, highlighter, text, blur/redact, and numbered step markers (1, 2, 3…) that renumber themselves when one is deleted, with full undo/redo and editable elements, then frame snips on gradient backgrounds. Crops and stitched full pages are pixel-exact, even across displays and at 125%/150% scaling. Text recognition runs fully offline against a vendored Tesseract engine — either select-to-copy straight off the image (like macOS Live Text) or extract all text to a side panel — and never brings back text you have since blurred. Snips, even large full-page ones, can be copied, saved as PNG/JPEG, or exported together as a ZIP. Built privacy-first: no network, no analytics, no remote code — captured pixels never leave the device.",
@@ -229,7 +246,7 @@ export const projects: (Project & {
             "Running Tesseract OCR fully offline from vendored local files",
             "Hosting desktop capture in a stable editor tab (popups lose focus)"
         ],
-        role: "Solo Developer",
+        role: "Developer",
         duration: "2026",
         liveUrl: "https://artfred16.github.io/releases/catsnip/",
         githubUrl: "https://github.com/artfred16/catsnip"
@@ -237,7 +254,9 @@ export const projects: (Project & {
     {
         id: 8,
         year: 2026,
+        kind: "side",
         slug: "tabbyshot",
+        tools: ["Git", "Github", "Claude Code"],
         title: "Tabbyshot — Multi-Viewport Screenshots",
         description: "Chrome extension (Manifest V3) that screenshots any page across multiple device viewports, in light or dark mode, in one click, then exports them as separate images, a ZIP, or a single PDF.",
         longDescription: "Tabbyshot is a Manifest V3 Chrome extension that renders the active tab at multiple device sizes and screenshots each in one click. It ships common viewport presets (iPhone SE, iPhone 14 Pro, Pixel 7, iPad Mini/Pro, Laptop, Full HD, QHD), supports custom viewports, and persists your list via chrome.storage. It captures full-page or visible-area as PNG or JPEG, can force the page's light or dark color scheme (or follow the browser) so both themes can be shot regardless of the OS setting, previews every shot as a thumbnail (rename, include/exclude), and exports as images, a ZIP, or a single PDF — one page per viewport, embedding JPEG when it is smaller. Two capture engines are chosen automatically per page: a high-fidelity hidden engine via chrome.debugger (CDP device emulation), and an iframe fallback in the results tab that re-injects the session cookie so logged-in pages render logged-in even when other extensions block the debugger. Those network rules apply only to the capture tab and are removed when it ends, and the extension no longer needs the tabs permission. It also auto-hides cookie banners and floating bars for clean shots.",
@@ -266,7 +285,7 @@ export const projects: (Project & {
             "Reliable per-viewport widths including real mobile emulation",
             "Packaging multi-page PDFs with per-image JPEG/PNG selection"
         ],
-        role: "Solo Developer",
+        role: "Developer",
         duration: "2026",
         liveUrl: "https://artfred16.github.io/releases/tabbyshot/",
         githubUrl: "https://github.com/artfred16/tabbyshot-extension"
@@ -274,7 +293,9 @@ export const projects: (Project & {
     {
         id: 9,
         year: 2026,
+        kind: "side",
         slug: "meowdo",
+        tools: ["Git", "Github", "Claude Code"],
         title: "Meowdo — To-dos & Reminders",
         description: "Privacy-first Chrome extension (Manifest V3) for fast to-do lists: organize into lists, see what's left on the toolbar badge, and get optional reminders that can repeat daily, on weekdays or weekly — all on your device.",
         longDescription: "Meowdo is a Manifest V3 Chrome extension that keeps your tasks one click away in the toolbar. Capture a task in a keystroke, group tasks into as many lists as you like (Work, Home, Shopping…) or view all at once, and see how many are left right on the toolbar badge. Complete tasks, filter by All / Active / Done, edit in place, and clear completed. Any task can carry an optional reminder — pick a preset (in 30 minutes, 1 hour, this evening, tomorrow) or an exact date/time — and can repeat every day, on weekdays, or every week, at the same local time even across daylight-saving changes. When it's due Meowdo delivers three cues: a system notification (with Mark done / Snooze), a prominent on-screen alert window, and a built-in Web Audio chime that sounds the same on Windows, Linux, and macOS. Because alarms persist and wake the service worker, a reminder that falls due while Chrome is closed is delivered on next start; snoozing a repeating reminder delays only that occurrence, and a completed repeating task returns to the list on schedule. Built privacy-first: no account, no sync server, no analytics, no remote code — tasks live in chrome.storage.local on-device only.",
@@ -306,7 +327,7 @@ export const projects: (Project & {
             "Keeping popup and worker in sync on one chrome.storage.local model",
             "On-screen alert window as a fallback when OS notifications are blocked"
         ],
-        role: "Solo Developer",
+        role: "Developer",
         duration: "2026",
         liveUrl: "https://artfred16.github.io/releases/meowdo/",
         githubUrl: "https://github.com/artfred16/meowdo"
@@ -314,7 +335,9 @@ export const projects: (Project & {
     {
         id: 10,
         year: 2026,
+        kind: "side",
         slug: "whisker-shutter",
+        tools: ["React", "Git", "Github", "NPM", "Claude Code"],
         title: "Whisker Shutter — Photo Editor",
         description: "Cross-platform (iOS + Android) photo editor built with Expo and React Native, using GPU-accelerated Skia to convert, crop, filter, blur/redact, and watermark — all on-device, so photos never leave the phone.",
         longDescription: "Whisker Shutter is a cross-platform photo editor for iOS and Android, built with Expo (SDK 57) and React Native and powered by React Native Skia for GPU-accelerated image processing. Every edit happens on-device — photos never leave the phone. From the home menu: Convert & Resize (read HEIC/JPG/PNG, export as JPG/PNG/WEBP/BMP with quality and scale controls), Crop & Rotate (a draggable, resizable crop box with aspect-ratio presets plus rotate and flip), Color & Filters (brightness/contrast/saturation/warmth sliders plus one-touch looks via Skia color matrices), Blur & Markup (paint over regions to blur or pixelate — to hide faces or sensitive info — or draw freehand annotations in any color), and Watermark (stamp custom text or a logo with a 3×3 placement grid, size and opacity). Every editor can save to the photo library and share via the OS share sheet. A small custom 24-bit BMP encoder feeds from Skia's raw pixels for lossless export.",
@@ -341,7 +364,7 @@ export const projects: (Project & {
             "HEIC input decoding and a custom 24-bit BMP encoder for lossless export",
             "Keeping all processing on-device across iOS and Android"
         ],
-        role: "Solo Developer",
+        role: "Developer",
         duration: "2026",
         liveUrl: "https://artfred16.github.io/releases/whisker/",
         githubUrl: "https://github.com/artfred16/whisker-shutter"
@@ -349,7 +372,9 @@ export const projects: (Project & {
     {
         id: 11,
         year: 2026,
+        kind: "side",
         slug: "monieover",
+        tools: ["React", "Git", "Github", "NPM", "Claude Code"],
         title: "Monieover — Quick Money Sheets",
         description: "Cross-platform (iOS + Android) Expo app for jotting down money fast: quick + and − lines with a note that add up to a live balance, organized into folders and tags, autosaved on-device.",
         longDescription: "Monieover (\"the money left over\") is a phone app for jotting down money as quickly as you'd type into a spreadsheet. Each sheet is a two-column list of amounts and descriptions that adds up to a live balance, with In and Out totals right under the last line. Entry is spreadsheet-style: there's always a blank row at the end, Enter moves from amount to description to the next row, typing \"-\" makes a line negative, and a new row copies the sign of the row above. Nothing ever needs saving: every keystroke is autosaved, and empty sheets are discarded. Sheets live in coloured folders (General, Household and Lending to start, with one-tap suggestions for more) and can carry any number of coloured tags. The home screen shows recent sheets, folders and tags, with search by title. A Lending sheet works as an IOU tracker: the balance is what's still owed. The app follows each platform's conventions (Material icons and a floating action button on Android, Notes-style header buttons on iOS), supports light, dark and system themes, and guards against data loss: deleting a sheet asks first, each sheet can be set to Ask first, Quick or Locked for deleting lines, and every line delete can be undone. It's built for Filipino users, with ₱ as the default currency.",
@@ -377,14 +402,16 @@ export const projects: (Project & {
             "Keeping the line being typed above the keyboard with Android edge-to-edge",
             "Matching each platform's conventions from one codebase"
         ],
-        role: "Solo Developer",
+        role: "Developer",
         duration: "2026",
         liveUrl: "https://artfred16.github.io/releases/monieover/"
     },
     {
         id: 12,
         year: 2026,
+        kind: "side",
         slug: "satchel",
+        tools: ["Vite", "Ubuntu", "Git", "Github", "NPM", "Claude Code"],
         title: "Satchel — Clipboard Manager",
         description: "Cross-platform (macOS, Windows, Linux) desktop clipboard manager built with Tauri 2 and Svelte 5: everything you copy, one shortcut away, with rich previews for code, links, colors, rich text, images and files.",
         longDescription: "Satchel is a desktop clipboard history manager for macOS (Apple Silicon and Intel), Windows and Linux, built with a Rust core on Tauri 2 and a Svelte 5 interface. It keeps everything you copy and shows it with real previews: syntax-highlighted code, link chips, color swatches, sanitized rich text (HTML and RTF), image thumbnails with dimensions and size, and files with their system icons. Press ⌘⇧V (Ctrl+Shift+V on Windows and Linux), pick an item, and Satchel puts it back on the clipboard, returns focus to the app you were using and pastes it for you. It's keyboard first: Enter pastes in the original format, Shift+Enter pastes as plain text, ⌘1–9 paste the first nine items, and Space enlarges a preview. The panel can sit on any edge of the screen or float in the center, as large cards or compact rows with a preview pane. History is searchable with SQLite full-text search, filterable by Text, Images, Files or Pinned, and pinned items are never evicted. Privacy is built in: history stays on the machine, entries that password managers mark as concealed are skipped, apps can be ignored, and the only network call is an optional daily update check. Installers for every platform (.dmg, .msi/.exe, .AppImage, .deb) are built in CI on each tagged release.",
@@ -412,14 +439,16 @@ export const projects: (Project & {
             "Opening the panel in under 100 ms even with a full history",
             "Clipboard watching and global shortcuts under Wayland's restrictions"
         ],
-        role: "Solo Developer",
+        role: "Developer",
         duration: "2026",
         liveUrl: "https://artfred16.github.io/releases/satchel/"
     },
     {
         id: 13,
         year: 2026,
+        kind: "side",
         slug: "chatabby",
+        tools: ["Vite", "Git", "Github", "NPM", "Claude Code"],
         title: "Chatabby — Messenger & WhatsApp Desktop App",
         description: "Desktop app for Mac, Windows and Linux built with Electron, Svelte 5 and TypeScript that keeps several Messenger and WhatsApp accounts side by side, with video calls that shrink to a floating window.",
         longDescription: "Meta retired the Messenger desktop app in December 2025, so I built Chatabby: a home for chats outside the browser. A Slack-style rail holds as many Messenger and WhatsApp accounts as you like, each in its own isolated session with its own unread badge and notifications. When you look away from a Messenger video call, its window shrinks to a floating video that stays on top, in the size you choose, and expands again with a click, all without the call reconnecting. You can pick the camera, microphone and speaker, and change them in the middle of a call; share a screen or a single window; take a screenshot and paste it into the chat; and mute from any app with a shortcut. It wraps each service's official website, has no server and no tracking, and isn't affiliated with Meta or WhatsApp.",
@@ -446,14 +475,16 @@ export const projects: (Project & {
             "Isolating accounts while keeping background ones receiving messages",
             "Testing calls automatically with simulated devices and a local peer connection"
         ],
-        role: "Solo Developer",
+        role: "Developer",
         duration: "2026",
         liveUrl: "https://artfred16.github.io/releases/chatabby/"
     },
     {
         id: 14,
         year: 2026,
+        kind: "side",
         slug: "purraoke",
+        tools: ["Docker", "Git", "Github", "Claude Code"],
         title: "Purraoke — Karaoke App for TV, Phone & Desktop",
         description: "Karaoke app for Google TV, Android, Mac, Windows and Linux built from one Kotlin codebase, with a shared queue, search while a song plays, and phones as remotes through a QR code.",
         longDescription: "Purraoke turns any screen in the room into a karaoke machine where everyone gets a turn. It searches and plays karaoke videos from the web, and keeps the current song on screen while you look for the next one. Friends scan a QR code and add, skip or remove songs from their own phone's browser, on Android or iPhone, with nothing to install: the app runs a small web server on the home Wi-Fi and keeps every phone up to date live. One Kotlin codebase serves Google TV, Android phones and tablets, and computers, with a layout for each: large focusable cards for a TV remote, touch controls for phones, and mouse and keyboard shortcuts for desktops. The queue survives closing the app, and a stopped song resumes where it left off. This is a personal project for home use and is not available for download.",
@@ -481,13 +512,15 @@ export const projects: (Project & {
             "Keeping many phones in sync with live updates and clean reconnects",
             "Building Windows and Linux installers from a Mac"
         ],
-        role: "Solo Developer",
+        role: "Developer",
         duration: "2026"
     },
     {
         id: 15,
         year: 2026,
+        kind: "side",
         slug: "pawnorama",
+        tools: ["Git", "Github", "Claude Code"],
         title: "Pawnorama — Live Wallpapers for Mac and Android",
         description: "Native apps for macOS (Swift and SwiftUI) and Android (Kotlin) that play live wallpapers behind your icons, sharing one gallery of painted cat scenes that needs no server. Your own videos work too.",
         longDescription: "Pawnorama brings Mac desktops and Android home screens to life: a cat naps by the fire, koi drift past, rain falls on a lantern-lit street, all behind the icons. On the Mac it lives in the menu bar and pauses by itself when a window covers the desktop, when the screen is locked and in Low Power Mode. The Android version is a small native app of its own, under 1 MB, that sets the same scenes as real live wallpapers on tablets and phones and keeps the cat in view on tall screens. Windows, Linux and iPad versions are in the works. The gallery is a plain list on GitHub Pages, so new wallpapers reach everyone without an app update or a server, and every download is checked before it is used. Anyone can publish a gallery of their own the same way, with a guide inside the Mac app. The wallpapers are painted with an AI image model running on my own Mac, then animated in Python into seamless 20-second loops. Two of them star Coco and Gojo, two real kittens, with their own collars and their names carved in the tree. No accounts, no ads and no tracking.",
@@ -517,14 +550,16 @@ export const projects: (Project & {
             "Making every movement repeat exactly, so a loop has no visible jump",
             "Reading lists made by strangers safely, with clear reasons when an entry can't be used"
         ],
-        role: "Solo Developer",
+        role: "Developer",
         duration: "2026",
         liveUrl: "https://artfred16.github.io/releases/pawnorama/"
     },
     {
         id: 16,
         year: 2026,
+        kind: "side",
         slug: "scratchpawd",
+        tools: ["React", "Git", "Github", "NPM", "Claude Code"],
         title: "Scratchpawd — Handwritten Notes for Android Tablets",
         description: "Free note-taking app for Android tablets, built with React Native and Skia. Write with a pen or finger, mark up PDF and Word files, search handwriting, record audio and export.",
         longDescription: "Scratchpawd is a notebook for tablets with every feature free. Write with a pen or a finger on ruled, grid, dotted, Cornell or music paper, open a PDF or Word worksheet and answer right on it, and keep the sound of a class in the same notebook. Handwriting can be searched or turned into typed text on the tablet itself, after one small language download. Notes export as PDF, pictures or text, and a backup file moves everything to another tablet. No account, no ads, and notes are not uploaded. This is an early beta, installed from my downloads page.",
@@ -553,8 +588,41 @@ export const projects: (Project & {
             "Telling a pen from a resting hand and a drawing finger",
             "Saving each change soon enough that a closed app loses nothing"
         ],
-        role: "Solo Developer",
+        role: "Developer",
         duration: "2026",
         liveUrl: "https://artfred16.github.io/releases/scratchpawd/"
+    },
+    {
+        id: 17,
+        year: 2018,
+        kind: "client",
+        slug: "aunicaj-pay",
+        tools: ["Redis", "Docker", "Bugsnag", "Sass", "Bitbucket", "Jira", "Git", "NPM"],
+        title: "Aunicaj Pay — Online Payments and Services Platform",
+        description: "Platform that let Filipino resellers offer bills payment, mobile load, game cards, CTPL insurance, bank cash-in and flight and hotel bookings from one wallet.",
+        longDescription: "Aunicaj Pay let anyone in the Philippines become an online service provider. Members kept funds in a wallet and sold services to friends and neighbours with their own markup: bills payment for utilities such as Meralco, PLDT and Globe, mobile load and game cards, Cignal TV load, CTPL car insurance, Autosweep RFID top-ups, bank cash-in and cash-out, and airline tickets and hotel bookings. Packages from a free Basic tier up to Enterprise set each member's daily limits, and rebates were paid back on transactions. The platform was a Laravel API with a Nuxt.js client and admin, and connected to many outside providers for payments, e-loading, insurance and ticketing. I worked on it with a small team, mostly on those integrations: CTPL insurance, airtime through LoadCentral, flights through BiyaheKo, the Security Bank payment gateway, cash-in and cash-out, transaction callbacks, rebates and fund reports, plus some of the flight search screens.",
+        image: "/images/au-cover.png",
+        gallery: [
+            "/images/au-cover.png",
+            "/images/au-dashboard.jpg",
+            "/images/au-hotel.jpg",
+            "/images/au-flights.jpg",
+        ],
+        technologies: ["Laravel", "PHP", "Vue.js", "Nuxt.js", "MySQL", "REST/SOAP"],
+        features: [
+            "Wallet with cash-in and cash-out through banks and payment gateways",
+            "Bills payment, mobile load, game cards and Cignal TV load",
+            "CTPL car insurance and Autosweep RFID top-ups",
+            "Airline ticket and hotel booking",
+            "Member packages with daily limits, markups and rebates",
+            "Admin reports for transactions and system funds"
+        ],
+        challenges: [
+            "Connecting many outside providers, each with its own REST or SOAP API and error codes",
+            "Keeping wallet balances right when a provider's answer is late, pending or fails",
+            "Sending transaction results back to partners through callbacks"
+        ],
+        role: "Full-Stack Developer",
+        duration: "April 2018 - February 2020",
     },
 ];
