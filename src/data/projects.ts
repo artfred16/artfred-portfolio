@@ -518,4 +518,40 @@ export const projects: (Project & {
         duration: "2026",
         liveUrl: "https://artfred16.github.io/releases/pawnorama/"
     },
+    {
+        id: 16,
+        year: 2026,
+        slug: "scratchpawd",
+        title: "Scratchpawd — Handwritten Notes for Android Tablets",
+        description: "Free note-taking app for Android tablets, built with React Native and Skia. Write with a pen or finger, mark up PDF and Word files, search handwriting, record audio and export.",
+        longDescription: "Scratchpawd is a notebook for tablets with every feature free. Write with a pen or a finger on ruled, grid, dotted, Cornell or music paper, open a PDF or Word worksheet and answer right on it, and keep the sound of a class in the same notebook. Handwriting can be searched or turned into typed text on the tablet itself, after one small language download. Notes export as PDF, pictures or text, and a backup file moves everything to another tablet. No account, no ads, and notes are not uploaded. This is an early beta, installed from my downloads page.",
+        image: "/images/sp-cover.png",
+        gallery: [
+            "/images/sp-cover.png",
+            "/images/sp-1.jpg",
+            "/images/sp-2.jpg",
+            "/images/sp-3.jpg",
+            "/images/sp-4.jpg",
+            "/images/sp-5.jpg",
+            "/images/sp-6.jpg",
+        ],
+        technologies: ["React Native", "Expo", "TypeScript", "Skia", "Reanimated", "SQLite", "Kotlin", "ML Kit"],
+        features: [
+            "Pen, ballpoint, pencil, highlighter and laser pointer with size, smoothing and pressure",
+            "Writing on PDF and Word files without changing the original",
+            "Handwriting search, and handwriting turned into typed text",
+            "Shapes, ruler, layers, pictures, stickers and text in several fonts",
+            "Audio recordings kept inside the notebook",
+            "Export as PDF, pictures or text, and backup to one file"
+        ],
+        challenges: [
+            "Drawing smooth ink while the pen moves, and keeping it sharp when zoomed in",
+            "Turning Word files into pages on the tablet, with nothing uploaded",
+            "Telling a pen from a resting hand and a drawing finger",
+            "Saving each change soon enough that a closed app loses nothing"
+        ],
+        role: "Solo Developer",
+        duration: "2026",
+        liveUrl: "https://artfred16.github.io/releases/scratchpawd/"
+    },
 ];
