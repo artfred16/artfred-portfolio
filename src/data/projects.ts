@@ -234,7 +234,7 @@ export const projects: (Project & {
         gallery: [
             "/images/cs-cover-v2.png",
             "/images/cs-1.png",
-            "/images/cs-2.png",
+            "/images/cs-2-v2.png",
             "/images/cs-3.png",
             "/images/cs-4.png",
             "/images/cs-5.png",
