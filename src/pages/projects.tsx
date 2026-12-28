@@ -1,18 +1,18 @@
 import ProjectCard from "@/components/project-card";
 import {ScrollToTop} from "@/components/helpers/scroller.tsx";
 import {Fragment} from "react";
-import {projects} from "@/data/projects.ts";
+import {orderedProjects, type PortfolioProject} from "@/lib/project-order";
 
-const newestFirst = [...projects].sort((a, b) => b.year - a.year || b.id - a.id);
-const sideProjects = newestFirst.filter((p) => p.kind === "side");
-const clientWork = newestFirst.filter((p) => p.kind === "client");
+const ordered = orderedProjects();
+const sideProjects = ordered.filter((p) => p.kind === "side");
+const clientWork = ordered.filter((p) => p.kind === "client");
 
 function ProjectGroup({id, icon, title, intro, items, link}: {
   id: string;
   icon: string;
   title: string;
   intro: string;
-  items: typeof projects;
+  items: PortfolioProject[];
   link?: { href: string; label: string };
 }) {
   return (
@@ -35,7 +35,7 @@ function ProjectGroup({id, icon, title, intro, items, link}: {
       </p>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {items.map((project) => (
-          <ProjectCard key={project.id} project={project}/>
+          <ProjectCard key={project.id} project={project} showTech={project.kind === "client"}/>
         ))}
       </div>
     </div>

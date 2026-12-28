@@ -1,250 +1,214 @@
-import { useLocation } from "wouter";
-import {Fragment, useState} from "react";
-import { projects } from "@/data/projects";
+import {useLocation} from "wouter";
+import {CSSProperties, Fragment, useCallback, useEffect, useState} from "react";
+import {projects} from "@/data/projects";
+import {neighbours, type PortfolioProject} from "@/lib/project-order";
+import {ImageViewer} from "@/components/image-viewer";
+import {ScrollToTop} from "@/components/helpers/scroller.tsx";
+
+/** The site's own blue, for a project without brand colors. */
+const FALLBACK: [string, string] = ["hsl(199, 89%, 60%)", "hsl(220, 24%, 11%)"];
+
+const solidButton = "rounded-lg bg-white px-5 py-2.5 font-bold text-slate-900 shadow-lg transition hover:bg-white/90";
+const outlineButton = "rounded-lg border border-white/60 px-5 py-2.5 font-semibold text-white transition hover:bg-white/10";
+
 export default function ProjectPreview() {
   const [location, navigate] = useLocation();
-  const projectId = location.split('/').pop();
+  const slug = location.split("/").pop() || "";
+  const project = projects.find((p) => p.slug === slug || p.id === parseInt(slug));
+  const [viewing, setViewing] = useState<number | null>(null);
+  const close = useCallback(() => setViewing(null), []);
 
-  const project = projects.find(p => p.slug === projectId || p.id === parseInt(projectId || '1'));
-  const [selectedImage, setSelectedImage] = useState(0);
+  // Previous and Next keep this page mounted, so a viewer left open would carry over.
+  useEffect(() => setViewing(null), [slug]);
 
-  if (!project) {
-    navigate("/404");
-    return;
-  }
+  useEffect(() => {
+    if (!project) navigate("/404");
+  }, [project, navigate]);
+  if (!project) return null;
+
+  const [from, to] = project.brand ?? FALLBACK;
+  const accentStyle = {"--accent": `color-mix(in oklab, ${from} 70%, white)`} as CSSProperties;
+  const heroIndex = project.gallery.length > 1 ? 1 : 0;
+  const heroImage = project.gallery[heroIndex] ?? project.image;
+  const around = project.slug ? neighbours(project.slug) : null;
 
   return (
     <Fragment>
       <ScrollToTop/>
-      <div className="min-h-screen bg-ocean-dark text-slate-100 pt-20">
-        <div className="container mx-auto max-w-6xl px-6 py-12">
-          {/* Header */}
-          <div className="mb-8">
-            <nav className="flex items-center space-x-2 text-sm text-slate-400 mb-4">
-              <a href="/" className="hover:text-ocean-primary transition-colors">Home</a>
-              <span>/</span>
-              <a href="/#projects" className="hover:text-ocean-primary transition-colors">Projects</a>
-              <span>/</span>
-              <span className="text-slate-300">{project.title}</span>
-            </nav>
-
-            <div className="flex md:flex-row flex-col items-center justify-between mb-6">
-              <div className="flex-1">
-                <h1 className="text-3xl md:text-4xl font-bold mb-2">{project.title}</h1>
-                <p className="text-slate-400 text-lg">{project.description}</p>
+      <div className="min-h-screen bg-ocean-dark pt-[61px] text-slate-100" style={accentStyle}>
+        {/* Hero, in the project's own colors */}
+        <header className="relative overflow-hidden" style={{background: `linear-gradient(135deg, ${from} 0%, ${to} 100%)`}}>
+          {/* Keeps white text readable on light brands (amber, orange): even on phones, darker on the text side on desktop. */}
+          <div className="pointer-events-none absolute inset-0 bg-black/30 lg:bg-transparent lg:bg-gradient-to-r lg:from-black/50 lg:via-black/25 lg:to-transparent"/>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent from-70% to-black/25"/>
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 pb-14 pt-10 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
+            <div className="min-w-0">
+              <nav className="mb-4 flex flex-wrap items-center gap-x-2 text-sm text-white/75">
+                <a href="/" className="hover:text-white">Home</a>
+                <span>/</span>
+                <a href="/#projects" className="hover:text-white">Projects</a>
+                <span>/</span>
+                <span className="text-white">{shortTitle(project.title)}</span>
+              </nav>
+              <span className="mb-4 inline-block rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-[0.08em] text-white">
+                {project.kind === "client" ? "Client work" : "Side project"}
+              </span>
+              <h1 className="mb-3 text-4xl font-extrabold leading-[1.05] tracking-tight text-white md:text-5xl [overflow-wrap:anywhere]">
+                {project.title}
+              </h1>
+              <p className="mb-6 text-lg leading-relaxed text-white/85">{project.description}</p>
+              <dl className="mb-5 flex flex-wrap gap-x-8 gap-y-3">
+                <Fact label="Role" value={project.role}/>
+                {project.duration && <Fact label={project.duration.includes("-") ? "Duration" : "Year"} value={project.duration}/>}
+              </dl>
+              <div className="mb-6 flex flex-wrap gap-2">
+                {project.technologies.map((tech) => (
+                  <span key={tech} className="rounded-full border border-white/25 bg-white/15 px-3 py-1 text-sm font-semibold text-white">
+                    {tech}
+                  </span>
+                ))}
               </div>
-              <div className="flex space-x-4 md:mt-0 mt-4">
+              <div className="flex flex-wrap gap-3">
                 {project.liveUrl && (
-                    <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-primary flex text-center"
-                    >
-                      <i className="fas fa-external-link-alt mr-2 my-auto"></i>
-                      Live Demo
-                    </a>
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={solidButton}>
+                    <i className="fas fa-arrow-up-right-from-square mr-2"/>Live Demo
+                  </a>
                 )}
                 {project.githubUrl && (
-                    <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary"
-                    >
-                      <i className="fab fa-github mr-2"></i>
-                      View Code
-                    </a>
+                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={outlineButton}>
+                    <i className="fab fa-github mr-2"/>View Code
+                  </a>
+                )}
+                {!(project.liveUrl && project.githubUrl) && (
+                  <a href="/#contact" className={project.liveUrl ? outlineButton : solidButton}>
+                    <i className="fas fa-envelope mr-2"/>Discuss this project
+                  </a>
                 )}
               </div>
             </div>
+
+            <button
+              type="button"
+              onClick={() => setViewing(heroIndex)}
+              aria-label="View this image full size"
+              className="block overflow-hidden rounded-2xl bg-white/95 shadow-[0_30px_70px_rgba(0,0,0,0.45)] ring-1 ring-white/20 motion-safe:transition-transform motion-safe:duration-500 lg:[transform:perspective(1400px)_rotateY(-6deg)] lg:hover:[transform:perspective(1400px)_rotateY(0deg)]"
+            >
+              <img src={heroImage} alt={`${project.title} screenshot`} className="mx-auto max-h-[420px] w-full object-contain"/>
+            </button>
+          </div>
+        </header>
+
+        <div className="mx-auto max-w-6xl px-6 pb-16 pt-10">
+          {/* Every image, shown whole */}
+          <div className="mb-12 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5">
+            {project.gallery.map((image, i) => (
+              <button
+                key={image}
+                type="button"
+                onClick={() => setViewing(i)}
+                aria-label={`View image ${i + 1} of ${project.gallery.length}`}
+                className="flex aspect-[16/10] items-center justify-center overflow-hidden rounded-xl border border-ocean-outline bg-ocean-surface transition hover:border-[color:var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--accent)]"
+              >
+                <img src={image} alt="" loading="lazy" className="max-h-full max-w-full object-contain"/>
+              </button>
+            ))}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 [overflow-wrap:anywhere]">
-            {/* Main Content */}
-            <div className="lg:col-span-2 space-y-8">
-              {/* Image Gallery */}
-              <div className="bg-ocean-surface rounded-lg p-6 border border-ocean-outline">
-                <h2 className="text-2xl font-semibold mb-6">Project Gallery</h2>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-3 [overflow-wrap:anywhere]">
+            <div className="lg:col-span-2">
+              <Label>Overview</Label>
+              <p className="mb-12 text-[17px] leading-relaxed text-slate-300">{project.longDescription}</p>
 
-                {/* Main Image */}
-                <div className="mb-4">
-                  <img
-                      src={project.gallery[selectedImage]}
-                      alt={`${project.title} - Image ${selectedImage + 1}`}
-                      className="w-full md:h-96 h-52 object-cover rounded-lg"
-                  />
-                </div>
-
-                {/* Thumbnail Gallery */}
-                <div className="grid grid-cols-4 gap-4">
-                  {project.gallery.map((image, index) => (
-                      <button
-                          key={index}
-                          onClick={() => setSelectedImage(index)}
-                          className={`relative overflow-hidden rounded-lg transition-all ${
-                              selectedImage === index
-                                  ? 'ring-2 ring-ocean-primary'
-                                  : 'hover:opacity-80'
-                          }`}
-                      >
-                        <img
-                            src={image}
-                            alt={`${project.title} - Thumbnail ${index + 1}`}
-                            className="w-full md:h-20 h-16 object-cover"
-                        />
-                      </button>
-                  ))}
-                </div>
+              <Label>Key features</Label>
+              <div className="mb-12 grid gap-3 md:grid-cols-2">
+                {project.features.map((feature) => (
+                  <div key={feature} className="flex items-center gap-3 rounded-xl border border-ocean-outline bg-ocean-surface px-4 py-3.5 text-slate-200">
+                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-[color:color-mix(in_srgb,var(--accent)_16%,transparent)] text-[color:var(--accent)]">
+                      <i className="fas fa-check text-sm"/>
+                    </span>
+                    <span>{feature}</span>
+                  </div>
+                ))}
               </div>
 
-              {/* Long Description */}
-              <div className="bg-ocean-surface rounded-lg p-6 border border-ocean-outline">
-                <h2 className="text-2xl font-semibold mb-4">Project Overview</h2>
-                <p className="text-slate-300 leading-relaxed">{project.longDescription}</p>
-              </div>
-
-              {/* Features */}
-              <div className="bg-ocean-surface rounded-lg p-6 border border-ocean-outline">
-                <h2 className="text-2xl font-semibold mb-4">Key Features</h2>
-                <div className="grid md:grid-cols-2 gap-4">
-                  {project.features.map((feature, index) => (
-                      <div key={index} className="flex items-center space-x-3">
-                        <div className="w-2 h-2 bg-ocean-primary rounded-full flex-shrink-0"></div>
-                        <span className="text-slate-300">{feature}</span>
-                      </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Challenges */}
-              <div className="bg-ocean-surface rounded-lg p-6 border border-ocean-outline">
-                <h2 className="text-2xl font-semibold mb-4">Technical Challenges</h2>
-                <div className="space-y-3">
-                  {project.challenges.map((challenge, index) => (
-                      <div key={index} className="flex items-start space-x-3">
-                        <div className="w-2 h-2 bg-ocean-warning rounded-full flex-shrink-0 mt-2"></div>
-                        <span className="text-slate-300">{challenge}</span>
-                      </div>
-                  ))}
-                </div>
-              </div>
+              <Label>Technical challenges</Label>
+              <ol>
+                {project.challenges.map((challenge, i) => (
+                  <li key={challenge} className="flex items-start gap-5 border-t border-ocean-outline py-4 text-slate-300">
+                    <span className="min-w-[2.25rem] font-mono text-2xl font-bold leading-none text-[color:var(--accent)]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="pt-0.5">{challenge}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
 
-            {/* Sidebar */}
-            <div className="space-y-6">
-              {/* Project Info */}
-              <div className="bg-ocean-surface rounded-lg p-6 border border-ocean-outline">
-                <h3 className="text-xl font-semibold mb-4">Project Details</h3>
-                <div className="space-y-4">
-                  <div>
-                    <span className="text-slate-400 text-sm">Role</span>
-                    <p className="text-slate-100 font-medium">{project.role}</p>
-                  </div>
-                  {project.duration && (<div>
-                    <span className="text-slate-400 text-sm">Duration</span>
-                    <p className="text-slate-100 font-medium">{project.duration}</p>
-                  </div>)}
-                </div>
-              </div>
-
-              {/* Tech Stack */}
-              <div className="bg-ocean-surface rounded-lg p-6 border border-ocean-outline">
-                <h3 className="text-xl font-semibold mb-4">Technology Stack</h3>
-                <div className="flex flex-wrap gap-2">
-                  {project.technologies.map((tech) => (
-                      <span
-                          key={tech}
-                          className={`px-3 py-1 rounded-full text-sm ${
-                              tech === 'Laravel' ? 'bg-laravel-red/20 text-laravel-red' :
-                                  tech === 'Vue.js' ? 'bg-ocean-success/20 text-ocean-success' :
-                                      tech === 'MySQL' || tech === 'PostgreSQL' ? 'bg-ocean-primary/20 text-ocean-primary' :
-                                          tech === 'PHP' ? 'bg-ocean-secondary/20 text-ocean-secondary' :
-                                              tech === 'JavaScript' ? 'bg-ocean-warning/20 text-ocean-warning' :
-                                                  tech === 'Stripe' ? 'bg-purple-500/20 text-purple-400' :
-                                                      tech === 'Ionic' ? 'bg-cyan-500/20 text-cyan-400' :
-                                                          tech === 'Angular' ? 'bg-red-500/20 text-red-400' :
-                                                              tech === 'GraphQL' ? 'bg-pink-500/20 text-pink-400' :
-                                                                  tech === 'Java' ? 'bg-orange-500/20 text-orange-400' :
-                                                                      tech === 'Groovy' ? 'bg-indigo-500/20 text-indigo-400' :
-                                                                          tech === 'Filament' ? 'bg-amber-500/20 text-amber-400' :
-                                                                              tech === 'TailwindCSS' ? 'bg-teal-500/20 text-teal-400' :
-                                                                                  'bg-ocean-primary/20 text-ocean-primary'
-                          }`}
-                      >
-                  {tech}
-                </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Tools found in the project's repo */}
+            <aside className="self-start rounded-2xl border border-ocean-outline bg-ocean-surface p-6 lg:sticky lg:top-24">
               {project.tools && project.tools.length > 0 && (
-                <div className="bg-ocean-surface rounded-lg p-6 border border-ocean-outline">
-                  <h3 className="text-xl font-semibold mb-4">Tools & Infrastructure</h3>
+                <div className="mb-6">
+                  <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.1em] text-slate-400">Tools &amp; infrastructure</h3>
                   <div className="flex flex-wrap gap-2">
                     {project.tools.map((tool) => (
-                      <span key={tool} className="px-3 py-1 rounded-full text-sm bg-slate-700/50 text-slate-300">
-                        {tool}
-                      </span>
+                      <span key={tool} className="rounded-full bg-slate-700/50 px-3 py-1 text-sm text-slate-300">{tool}</span>
                     ))}
                   </div>
                 </div>
               )}
-
-              {/* Actions */}
-              <div className="bg-ocean-surface rounded-lg p-6 border border-ocean-outline">
-                <h3 className="text-xl font-semibold mb-4">Project Links</h3>
-                <div className="space-y-3">
-                  {project.liveUrl && (
-                      <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center space-x-3 text-ocean-primary hover:text-ocean-primary/80 transition-colors"
-                      >
-                        <i className="fas fa-external-link-alt"></i>
-                        <span>View Live Project</span>
-                      </a>
-                  )}
-                  {project.githubUrl && (
-                      <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center space-x-3 text-ocean-secondary hover:text-ocean-secondary/80 transition-colors"
-                      >
-                        <i className="fab fa-github"></i>
-                        <span>View Source Code</span>
-                      </a>
-                  )}
-                  <a
-                      href="/#contact"
-                      className="flex items-center space-x-3 text-ocean-success hover:text-ocean-success/80 transition-colors"
-                  >
-                    <i className="fas fa-envelope"></i>
-                    <span>Discuss This Project</span>
-                  </a>
-                </div>
-              </div>
-            </div>
+              <a href="/#contact" className="block rounded-lg bg-[color:var(--accent)] px-4 py-3 text-center font-bold text-slate-950 transition hover:opacity-90">
+                <i className="fas fa-envelope mr-2"/>Discuss this project
+              </a>
+            </aside>
           </div>
 
-          {/* Back to Projects */}
-          <div className="mt-12 text-center">
-            <a href="/#projects" className="btn-secondary">
-              <i className="fas fa-arrow-left mr-2"></i>
-              Back to All Projects
-            </a>
-          </div>
+          {around && (
+            <nav aria-label="More projects" className="mt-16 grid gap-4 md:grid-cols-2">
+              <Neighbour project={around.prev} direction="prev"/>
+              <Neighbour project={around.next} direction="next"/>
+            </nav>
+          )}
         </div>
       </div>
+
+      <ImageViewer images={project.gallery} index={viewing} title={project.title} onClose={close} onIndex={setViewing}/>
     </Fragment>
   );
 }
 
-import {ScrollToTop} from "@/components/helpers/scroller.tsx";
+/** "Catsnip — Screenshot & Annotate" → "Catsnip", for the breadcrumb and the Previous/Next cards. */
+function shortTitle(title: string) {
+  return title.split(" — ")[0];
+}
 
-interface ProjectPreviewProps {
-  projectId: string;
+function Fact({label, value}: {label: string; value: string}) {
+  return (
+    <div>
+      <dt className="text-xs uppercase tracking-[0.08em] text-white/65">{label}</dt>
+      <dd className="mt-0.5 font-semibold text-white">{value}</dd>
+    </div>
+  );
+}
+
+function Label({children}: {children: string}) {
+  return <h2 className="mb-3 text-[13px] font-bold uppercase tracking-[0.12em] text-[color:var(--accent)]">{children}</h2>;
+}
+
+/** A link to the project before or after, in that project's colors over one of its screenshots. */
+function Neighbour({project, direction}: {project: PortfolioProject; direction: "prev" | "next"}) {
+  const next = direction === "next";
+  const [from, to] = project.brand ?? FALLBACK;
+  // A screenshot, not the cover: the cover's own title would show through behind the label.
+  const picture = project.gallery[1] ?? project.image;
+  return (
+    <a href={`#/projects/${project.slug}`} className="group relative block h-40 overflow-hidden rounded-2xl border border-ocean-outline">
+      <img src={picture} alt="" loading="lazy" className={`absolute inset-y-0 h-full w-2/3 object-cover transition duration-300 group-hover:scale-105 ${next ? "left-0" : "right-0"}`}/>
+      <div className="absolute inset-0" style={{background: `linear-gradient(${next ? "270deg" : "90deg"}, ${to} 0%, ${to} 30%, color-mix(in srgb, ${from} 55%, transparent) 70%, transparent 100%)`}}/>
+      <div className={`relative flex h-full flex-col justify-end p-5 ${next ? "items-end text-right" : ""}`}>
+        <span className="text-xs font-semibold uppercase tracking-[0.1em] text-white/90">
+          {next ? <>Next <i className="fas fa-arrow-right ml-1"/></> : <><i className="fas fa-arrow-left mr-1"/> Previous</>}
+        </span>
+        <span className="text-xl font-bold text-white">{shortTitle(project.title)}</span>
+      </div>
+    </a>
+  );
 }

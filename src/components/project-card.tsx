@@ -2,9 +2,11 @@ import { Project } from "@/lib/types";
 
 interface ProjectCardProps {
   project: Project;
+  /** Show the technology tags. Side projects leave them for their own page, to keep the cards short. */
+  showTech?: boolean;
 }
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project, showTech = true }: ProjectCardProps) {
   return (
     <div className="project-card group">
       <img
@@ -27,7 +29,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           )}
         </div>
         <p className="text-slate-300 mb-4">{project.description}</p>
-        <div className="flex flex-wrap gap-2 mb-4">
+        {showTech && <div className="flex flex-wrap gap-2 mb-4">
           {project.technologies.map((tech) => (
             <span
               key={tech}
@@ -54,7 +56,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               {tech}
             </span>
           ))}
-        </div>
+        </div>}
         <div className="flex items-center justify-between">
           <div className="flex space-x-4">
             {project.githubUrl && (
