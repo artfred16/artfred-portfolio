@@ -523,8 +523,8 @@ export const projects: (Project & {
         slug: "pawnorama",
         tools: ["Git", "Github", "Claude Code"],
         title: "Pawnorama — Live Wallpapers for Mac, Windows, Linux and Android",
-        description: "Apps for macOS (Swift and SwiftUI), Windows and Linux (Rust, Tauri and Svelte) and Android (Kotlin) that play live wallpapers behind your icons, sharing one gallery of painted scenes that needs no server. A web page (plain JavaScript) lets you preview every wallpaper first. Your own videos work too.",
-        longDescription: "Pawnorama brings Mac, Windows and Linux desktops and Android home screens to life: rain falls on a lantern-lit street, stars shine over a lake, a cat naps by the fire, all behind the icons. On the Mac it lives in the menu bar and pauses by itself when a window covers the desktop, when the screen is locked and in Low Power Mode. The Windows version draws straight behind the desktop icons with Direct3D and DirectComposition, puts itself back when Explorer restarts, and pauses by itself too. The Linux version finds the right way for each desktop: a layer behind the windows on Sway and KDE, and a desktop window under the icons on GNOME and Cinnamon, with no extension to install. The Android version is a small native app of its own, under 1 MB, that sets the same scenes as real live wallpapers on tablets and phones and keeps the main subject in view on tall screens. Before installing anything, people can preview every wallpaper full screen in their browser. An iPad version is in the works. The gallery is a plain list on GitHub Pages, so new wallpapers reach everyone without an app update or a server, and every download is checked before it is used. Anyone can publish a gallery of their own the same way, with a guide inside the Mac, Windows and Linux apps. The wallpapers are painted with an AI image model running on my own Mac, then animated in Python into seamless 20-second loops. Two of them star Coco and Gojo, two real kittens, with their own collars and their names carved in the tree. No accounts, no ads and no tracking.",
+        description: "Apps for macOS (Swift and SwiftUI), Windows and Linux (Rust, Tauri and Svelte) and Android (Kotlin) that play live wallpapers behind your icons, sharing one gallery of painted scenes that needs no server. An early iPad and iPhone version (SwiftUI) plays the same scenes full screen, and a web page (plain JavaScript) lets you preview every wallpaper first. Your own videos work too.",
+        longDescription: "Pawnorama brings Mac, Windows and Linux desktops and Android home screens to life: rain falls on a lantern-lit street, stars shine over a lake, a cat naps by the fire, all behind the icons. On the Mac it lives in the menu bar and pauses by itself when a window covers the desktop, when the screen is locked and in Low Power Mode. The Windows version draws straight behind the desktop icons with Direct3D and DirectComposition, puts itself back when Explorer restarts, and pauses by itself too. The Linux version finds the right way for each desktop: a layer behind the windows on Sway and KDE, and a desktop window under the icons on GNOME and Cinnamon, with no extension to install. The Android version is a small native app of its own, under 1 MB, that sets the same scenes as real live wallpapers on tablets and phones and keeps the main subject in view on tall screens. Before installing anything, people can preview every wallpaper full screen in their browser. The iPad and iPhone version is an early beta, tested only in simulators so far. Apple doesn't let apps set moving wallpapers there, so it works as a moving picture frame instead: a scene fills the screen while the app is open, with a clock if you like. It is installed from a computer with Sideloadly. The gallery is a plain list on GitHub Pages, so new wallpapers reach everyone without an app update or a server, and every download is checked before it is used. Anyone can publish a gallery of their own the same way, with a guide inside the Mac, Windows and Linux apps. The wallpapers are painted with an AI image model running on my own Mac, then animated in Python into seamless 20-second loops. Two of them star Coco and Gojo, two real kittens, with their own collars and their names carved in the tree. No accounts, no ads and no tracking.",
         image: "/images/pw-cover.png",
         gallery: [
             "/images/pw-cover.png",
@@ -537,6 +537,8 @@ export const projects: (Project & {
             "/images/pw-10.jpg",
             "/images/pw-11.jpg",
             "/images/pw-12.jpg",
+            "/images/pw-13.jpg",
+            "/images/pw-14.jpg",
             "/images/pw-2.jpg",
             "/images/pw-3.jpg",
             "/images/pw-4.jpg",
@@ -545,6 +547,7 @@ export const projects: (Project & {
         features: [
             "Live wallpapers behind the icons on Mac, Windows and Linux desktops and Android home screens",
             "A preview in the browser: every wallpaper, full screen, with nothing to install",
+            "On iPad and iPhone, an early beta that turns the screen into a moving picture frame with a clock",
             "Gallery with city, nature and cat scenes, open to any theme and updated without a new app version",
             "Your own videos everywhere, plus GIFs and web pages on the Mac",
             "On Mac, Windows and Linux, one wallpaper for all monitors or one for each",
