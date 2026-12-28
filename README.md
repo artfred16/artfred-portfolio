@@ -34,3 +34,7 @@ Links use the hash form (`/#/projects/catsnip`), because GitHub Pages has no ser
 ## Publishing
 
 A push to `main` builds the site and publishes it to [artfred16.github.io](https://github.com/artfred16/artfred16.github.io). Don't edit that repo by hand: each build replaces its files.
+
+## License
+
+**Proprietary — © 2026 Artfred Dela Cruz. All rights reserved.** This source is published for viewing and portfolio purposes only; no permission is granted to use, copy, modify, or distribute it without prior written consent. See [LICENSE](LICENSE).
