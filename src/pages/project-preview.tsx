@@ -119,6 +119,8 @@ export default function ProjectPreview() {
               <Label>Overview</Label>
               <p className="mb-12 text-[17px] leading-relaxed text-slate-300">{project.longDescription}</p>
 
+              {project.sister && <Sister app={project.sister}/>}
+
               <Label>Key features</Label>
               <div className="mb-12 grid gap-3 md:grid-cols-2">
                 {project.features.map((feature) => (
@@ -191,6 +193,37 @@ function Fact({label, value}: {label: string; value: string}) {
 
 function Label({children}: {children: string}) {
   return <h2 className="mb-3 text-[13px] font-bold uppercase tracking-[0.12em] text-[color:var(--accent)]">{children}</h2>;
+}
+
+/** Another app that belongs to this project, with its own page to visit. */
+function Sister({app}: {app: NonNullable<PortfolioProject["sister"]>}) {
+  return (
+    <section className="mb-12 overflow-hidden rounded-2xl border border-ocean-outline bg-ocean-surface">
+      <img src={app.image} alt={app.imageAlt} loading="lazy" className="aspect-[16/10] w-full object-cover"/>
+      <div className="p-6">
+        <Label>Also in the browser</Label>
+        <h3 className="text-2xl font-bold text-white">{app.name}</h3>
+        <p className="mb-4 mt-1 text-slate-400">{app.tagline}</p>
+        <p className="mb-5 leading-relaxed text-slate-300">{app.description}</p>
+        <ul className="mb-5 grid gap-x-6 gap-y-2 md:grid-cols-2">
+          {app.features.map((feature) => (
+            <li key={feature} className="flex items-start gap-3 text-slate-200">
+              <i className="fas fa-check mt-1 text-sm text-[color:var(--accent)]"/>
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mb-6 flex flex-wrap gap-2">
+          {app.technologies.map((tech) => (
+            <span key={tech} className="rounded-full bg-slate-700/50 px-3 py-1 text-sm text-slate-300">{tech}</span>
+          ))}
+        </div>
+        <a href={app.url} target="_blank" rel="noopener noreferrer" className="inline-block rounded-lg bg-[color:var(--accent)] px-5 py-3 font-bold text-slate-950 transition hover:opacity-90">
+          <i className="fas fa-arrow-up-right-from-square mr-2"/>See {app.name}
+        </a>
+      </div>
+    </section>
+  );
 }
 
 /** A link to the project before or after, in that project's colors over one of its screenshots. */

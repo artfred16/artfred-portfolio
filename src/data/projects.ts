@@ -13,6 +13,8 @@ export const projects: (Project & {
     duration?: string;
     /** Hero gradient for the project's page, taken from its cover: [from, to]. */
     brand?: [string, string];
+    /** A sister app, shown in a section of its own on the project's page. */
+    sister?: {name: string; tagline: string; description: string; features: string[]; technologies: string[]; image: string; imageAlt: string; url: string};
 })[] = [
     {
         id: 1,
@@ -504,7 +506,7 @@ export const projects: (Project & {
         tools: ["Docker", "Git", "Github", "Claude Code"],
         title: "Purraoke — Karaoke App for TV, Phone & Desktop",
         description: "Karaoke app for Google TV, Android, Mac, Windows and Linux built from one Kotlin codebase, with a shared queue, search while a song plays, and phones as remotes through a QR code.",
-        longDescription: "Purraoke turns any screen in the room into a karaoke machine where everyone gets a turn. It searches and plays karaoke videos from the web, and keeps the current song on screen while you look for the next one. Friends scan a QR code and add, skip or remove songs from their own phone's browser, on Android or iPhone, with nothing to install: the app runs a small web server on the home Wi-Fi and keeps every phone up to date live. One Kotlin codebase serves Google TV, Android phones and tablets, and computers, with a layout for each: large focusable cards for a TV remote, touch controls for phones, and mouse and keyboard shortcuts for desktops. The queue survives closing the app, and a stopped song resumes where it left off. This is a personal project for home use and is not available for download.",
+        longDescription: "Purraoke turns any screen in the room into a karaoke machine where everyone gets a turn. It searches and plays karaoke videos from the web, and keeps the current song on screen while you look for the next one. Friends scan a QR code and add, skip or remove songs from their own phone's browser, on Android or iPhone, with nothing to install: the app runs a small web server on the home Wi-Fi and keeps every phone up to date live. One Kotlin codebase serves Google TV, Android phones and tablets, and computers, with a layout for each: large focusable cards for a TV remote, touch controls for phones, and mouse and keyboard shortcuts for desktops. The queue survives closing the app, and a stopped song resumes where it left off. The installed app is a personal project for home use and is not available for download.",
         image: "/images/pu-cover.png",
         gallery: [
             "/images/pu-cover.png",
@@ -529,6 +531,21 @@ export const projects: (Project & {
             "Keeping many phones in sync with live updates and clean reconnects",
             "Building Windows and Linux installers from a Mac"
         ],
+        sister: {
+            name: "Purraoke Web",
+            tagline: "The same shared queue, in any browser.",
+            description: "A separate web app that anyone can open, with nothing to install and no account. Songs play in YouTube's own player, and phones join over the internet by scanning a QR code, so they don't need to be on the same Wi-Fi. It runs on Cloudflare: a Worker looks up songs through YouTube's official API, and a Durable Object for each party passes messages between the big screen and the phones.",
+            features: [
+                "Search and queue songs while one plays",
+                "Phones join by QR code from any network",
+                "Suggestions while you type",
+                "Your own karaoke files, which stay on your device"
+            ],
+            technologies: ["JavaScript", "Cloudflare Workers", "Durable Objects", "WebSockets", "YouTube Data API"],
+            image: "/images/pu-web-1.jpg",
+            imageAlt: "Purraoke Web on a big screen, with the phone remote in front",
+            url: "https://artfred16.github.io/releases/purraoke-web/"
+        },
         role: "Developer",
         duration: "2026"
     },
