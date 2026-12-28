@@ -570,9 +570,9 @@ export const projects: (Project & {
         kind: "side",
         slug: "scratchpawd",
         tools: ["React", "Git", "Github", "NPM", "Claude Code"],
-        title: "Scratchpawd — Handwritten Notes for Android Tablets",
-        description: "Free note-taking app for Android tablets, built with React Native and Skia. Write with a pen or finger, mark up PDF and Word files, search handwriting, record audio and export.",
-        longDescription: "Scratchpawd is a notebook for tablets with every feature free. Write with a pen or a finger on ruled, grid, dotted, Cornell or music paper, open a PDF or Word worksheet and answer right on it, and keep the sound of a class in the same notebook. Handwriting can be searched or turned into typed text on the tablet itself, after one small language download. Notes export as PDF, pictures or text, and a backup file moves everything to another tablet. No account, no ads, and notes are not uploaded. This is an early beta, installed from my downloads page.",
+        title: "Scratchpawd — Handwritten Notes for Tablets",
+        description: "Free note-taking app for Android tablets, and for iPad and computers in the browser, built with React Native and Skia. Write with a pen or finger, mark up PDF and Word files, record audio and export.",
+        longDescription: "Scratchpawd is a notebook for tablets with every feature free. Write with a pen or a finger on ruled, grid, dotted, Cornell or music paper, open a PDF or Word worksheet and answer right on it, and keep the sound of a class in the same notebook. In the Android app, handwriting can be searched or turned into typed text on the tablet itself, after one small language download. Notes export as PDF, pictures or text, and a backup file moves everything between the Android app and the browser version, which also works offline. No account, no ads, and notes are not uploaded. This is an early beta: install it or open it from my downloads page.",
         image: "/images/sp-cover-lime.png",
         gallery: [
             "/images/sp-cover-lime.png",
@@ -587,7 +587,8 @@ export const projects: (Project & {
         features: [
             "Pen, ballpoint, pencil, highlighter and laser pointer with size, smoothing and pressure",
             "Writing on PDF and Word files without changing the original",
-            "Handwriting search, and handwriting turned into typed text",
+            "Handwriting search, and handwriting turned into typed text, in the Android app",
+            "A browser version from the same code, for iPad and computers, that works offline",
             "Shapes, ruler, layers, pictures, stickers and text in several fonts",
             "Audio recordings kept inside the notebook",
             "Export as PDF, pictures or text, and backup to one file"
