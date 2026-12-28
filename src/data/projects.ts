@@ -542,7 +542,7 @@ export const projects: (Project & {
                 "Your own karaoke files, which stay on your device"
             ],
             technologies: ["JavaScript", "Cloudflare Workers", "Durable Objects", "WebSockets", "YouTube Data API"],
-            image: "/images/pu-web-1.jpg",
+            image: "/images/pu-web-2.jpg",
             imageAlt: "Purraoke Web on a big screen, with the phone remote in front",
             url: "https://artfred16.github.io/releases/purraoke-web/"
         },
