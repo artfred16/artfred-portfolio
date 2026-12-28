@@ -12,6 +12,8 @@ export interface Experience {
   period: string;
   description: string;
   technologies: string[];
+  /** Tech used in this role's apps that was built mostly with AI, shown apart from the skills above. */
+  aiAssisted?: string[];
   icon: string;
   color: string;
   projects?: string[];

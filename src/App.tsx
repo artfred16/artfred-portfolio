@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
 import Home from "@/pages/home";
+import HomeV1 from "@/pages/home-v1";
 import ExperiencePage from "@/pages/experience";
 import Projects from "@/pages/projects";
 import ProjectPreview from "@/pages/project-preview";
@@ -16,6 +17,7 @@ function Router() {
   return (
       <Wouter hook={useHashLocation}>
         <Route path="/" component={Home} />
+        <Route path="/v1" component={HomeV1} />
         <Route path="/experience" component={ExperiencePage} />
         <Route path="/projects" component={Projects} />
         <Route path="/contact" component={Contact} />

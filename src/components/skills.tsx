@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { techGroups, Tech } from "@/data/tech-stack.ts";
 import { clearSelectedTech, techKey, techUsage, toggleSelectedTech, useSelectedTech } from "@/lib/tech.ts";
 
@@ -24,7 +24,7 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 function SkillChip({ item, selected }: { item: Tech; selected: boolean }) {
   const usage = techUsage(item.name);
   const count = usage.jobs.length + usage.projects.length;
-  const base = "inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg border text-sm transition-colors";
+  const base = "inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md border text-sm transition-colors";
 
   // A skill with no matching role or project has nothing to show, so it keeps linking to its site.
   if (count === 0) {
@@ -34,9 +34,9 @@ function SkillChip({ item, selected }: { item: Tech; selected: boolean }) {
         target="_blank"
         rel="noopener noreferrer"
         title={`Visit ${item.name}`}
-        className={`${base} border-ocean-outline bg-ocean-surface/40 text-slate-300 hover:border-slate-500 hover:text-slate-100`}
+        className={`${base} border-transparent bg-slate-700/20 text-slate-300 hover:border-slate-500 hover:text-slate-100`}
       >
-        <TechIcon item={item} />
+        <TechIcon item={item} size="w-5 h-5" text="text-base" />
         {item.name}
       </a>
     );
@@ -52,18 +52,12 @@ function SkillChip({ item, selected }: { item: Tech; selected: boolean }) {
       className={`${base} ${
         selected
           ? "border-ocean-primary bg-ocean-primary/15 text-slate-100"
-          : "border-ocean-outline bg-ocean-surface/40 text-slate-300 hover:border-ocean-primary/60 hover:text-slate-100"
+          : "border-transparent bg-slate-700/20 text-slate-300 hover:border-ocean-primary/60 hover:text-slate-100"
       }`}
     >
-      <TechIcon item={item} />
+      <TechIcon item={item} size="w-5 h-5" text="text-base" />
       {item.name}
-      <span
-        className={`ml-0.5 min-w-5 px-1.5 rounded-full text-xs font-mono ${
-          selected ? "bg-ocean-primary text-ocean-dark" : "bg-slate-700/70 text-slate-300"
-        }`}
-      >
-        {count}
-      </span>
+      <span className={`text-xs font-mono ${selected ? "text-ocean-primary" : "text-slate-500"}`}>{count}</span>
     </button>
   );
 }
@@ -82,7 +76,7 @@ function SkillPanel({ item }: { item: Tech }) {
       role="region"
       aria-live="polite"
       aria-label={`Where I've used ${item.name}`}
-      className="mt-4 rounded-xl border border-ocean-primary/40 bg-ocean-surface p-5 md:p-6 animate-in fade-in slide-in-from-top-2 duration-300"
+      className="col-span-full rounded-xl border border-ocean-primary/40 bg-ocean-surface p-5 md:p-6 animate-in fade-in slide-in-from-top-2 duration-300"
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5">
         <TechIcon item={item} size="w-9 h-9" text="text-3xl" />
@@ -182,22 +176,33 @@ export default function Skills() {
           </p>
         </div>
 
-        <div className="space-y-10">
+        {/* Dense packing puts an open panel on the row right under its card, at any column count. */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 grid-flow-row-dense gap-5">
           {techGroups.map((group) => {
             const open = group.items.find(isSelected);
             return (
-              <div key={group.title}>
-                <div className="flex items-center mb-4">
-                  <i className={`${group.icon} text-laravel-red mr-3`}></i>
-                  <h3 className="text-lg font-semibold text-slate-100">{group.title}</h3>
-                </div>
-                <div className="flex flex-wrap gap-2.5">
-                  {group.items.map((item) => (
-                    <SkillChip key={item.name} item={item} selected={isSelected(item)} />
-                  ))}
+              <Fragment key={group.title}>
+                <div
+                  className={`rounded-xl p-5 border ${
+                    group.aiAssisted
+                      ? "border-dashed border-ocean-outline bg-transparent"
+                      : "border-ocean-outline bg-ocean-surface/40"
+                  }`}
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <i className={`${group.icon} ${group.aiAssisted ? "text-slate-400" : "text-laravel-red"}`}></i>
+                    <h3 className="font-semibold text-slate-100 mr-auto">{group.title}</h3>
+                    <span className="text-xs font-mono text-slate-500">{group.items.length}</span>
+                  </div>
+                  {group.note && <p className="text-sm text-slate-400 -mt-2 mb-4">{group.note}</p>}
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <SkillChip key={item.name} item={item} selected={isSelected(item)} />
+                    ))}
+                  </div>
                 </div>
                 {open && <SkillPanel item={open} />}
-              </div>
+              </Fragment>
             );
           })}
         </div>

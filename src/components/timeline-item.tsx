@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Experience } from "@/lib/types";
 import { projects } from "@/data/projects.ts";
 import { techKey, toggleSelectedTech } from "@/lib/tech.ts";
@@ -12,6 +12,7 @@ interface TimelineItemProps {
 }
 
 const MAX_PROJECTS = 4;
+const MAX_PILLS = 6;
 
 function pillColor(tech: string) {
   switch (tech) {
@@ -28,6 +29,15 @@ function pillColor(tech: string) {
     case "Groovy": return "bg-indigo-500/20 text-indigo-500";
     default: return "bg-ocean-primary/20 text-ocean-primary";
   }
+}
+
+/** "May 2023 - Present" → ["2023", "Present"]; "October 2022 - April 2023" → ["2022", "2023"]; one-year roles get no end. */
+function yearSpan(period: string): [string, string | undefined] {
+  const [from, to] = period.split(/\s+-\s+/);
+  const year = (part?: string) => part?.match(/\d{4}/)?.[0] ?? part?.trim();
+  const start = year(from) ?? period;
+  const end = year(to);
+  return [start, end === start ? undefined : end];
 }
 
 /** Fades the entry in the first time it scrolls into view. */
@@ -54,42 +64,59 @@ function useRevealed<T extends Element>() {
 
 export default function TimelineItem({ experience, selectedTech, dimmed }: TimelineItemProps) {
   const [ref, revealed] = useRevealed<HTMLDivElement>();
+  const [allPills, setAllPills] = useState(false);
   const related = (experience.projects ?? [])
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is (typeof projects)[number] => !!p);
   const shown = related.slice(0, MAX_PROJECTS);
   const highlighted = !!selectedTech && !dimmed;
+  const [from, to] = yearSpan(experience.period);
+  const isActive = (tech: string) => !!selectedTech && techKey(tech) === techKey(selectedTech);
+
+  // The first few pills, plus the highlighted one if it would otherwise be hidden.
+  const techs = experience.technologies;
+  const pills = allPills ? techs : techs.filter((t, i) => i < MAX_PILLS || isActive(t));
+  const hidden = techs.length - pills.length;
+  const ai = experience.aiAssisted ?? [];
 
   return (
     <div
       ref={ref}
-      className={`relative flex items-start transition-[opacity,transform] duration-700 ease-out ${
+      className={`relative md:grid md:grid-cols-[7rem_1fr] md:gap-10 transition-[opacity,transform] duration-700 ease-out ${
         revealed ? "opacity-100 translate-y-0" : "motion-safe:opacity-0 motion-safe:translate-y-6"
       }`}
     >
+      {/* Year rail: beside the card on wide screens, above it on phones. */}
       <div
-        className={`flex-shrink-0 w-16 h-16 rounded-full md:flex md:items-center justify-center border-4 border-ocean-dark ${experience.color} hidden transition-opacity duration-300 ${
-          dimmed ? "opacity-30" : ""
+        className={`relative flex items-baseline gap-2 mb-2 md:mb-0 md:block md:text-right md:pt-6 transition-opacity duration-300 ${
+          dimmed ? "opacity-40" : ""
         }`}
       >
-        <i className={`${experience.icon} text-white`}></i>
+        <p className="text-2xl font-bold text-slate-100 leading-none">{from}</p>
+        {to && <p className="text-sm font-mono text-slate-400 md:mt-1.5">→ {to}</p>}
+        <span
+          aria-hidden="true"
+          className={`hidden md:block absolute top-7 -right-5 translate-x-1/2 w-3.5 h-3.5 rounded-full ring-4 ring-[var(--ocean-dark)] ${experience.color}`}
+        ></span>
       </div>
+
       <div
-        className={`md:ml-8 bg-ocean-surface rounded-lg p-6 border flex-1 transition-all duration-300 ${
+        className={`bg-ocean-surface rounded-xl p-6 md:p-7 border transition-all duration-300 ${
           highlighted
             ? "border-ocean-primary shadow-[0_0_0_1px_var(--ocean-primary)]"
             : "border-ocean-outline hover:border-slate-600"
         } ${dimmed ? "opacity-40 hover:opacity-80" : ""}`}
       >
-        <div className="flex md:flex-row flex-col items-center md:justify-between mb-2">
-          <h3 className="text-xl font-semibold md:text-left text-center">{experience.title}</h3>
-          <span className="text-sm text-slate-400 font-mono">{experience.period}</span>
-        </div>
-        <p className="text-ocean-primary font-medium mb-3 md:text-left text-center">{experience.company}</p>
-        <p className="text-slate-300 mb-4">{experience.description}</p>
+        <h3 className="text-xl font-semibold text-slate-100">{experience.title}</h3>
+        <p className="mt-1 mb-4">
+          <span className="text-ocean-primary font-medium">{experience.company}</span>
+          <span className="text-slate-400"> · {experience.period}</span>
+        </p>
+        <p className="text-slate-300 leading-relaxed mb-5">{experience.description}</p>
+
         <div className="flex flex-wrap gap-2">
-          {experience.technologies.map((tech) => {
-            const active = !!selectedTech && techKey(tech) === techKey(selectedTech);
+          {pills.map((tech) => {
+            const active = isActive(tech);
             return (
               <button
                 key={tech}
@@ -105,41 +132,78 @@ export default function TimelineItem({ experience, selectedTech, dimmed }: Timel
               </button>
             );
           })}
+          {techs.length > MAX_PILLS && (hidden > 0 || allPills) && (
+            <button
+              type="button"
+              onClick={() => setAllPills((v) => !v)}
+              aria-expanded={allPills}
+              className="px-3 py-1 rounded-full text-sm border border-dashed border-slate-600 text-slate-400 hover:text-slate-100 hover:border-slate-400 transition-colors"
+            >
+              {allPills ? "Show less" : `+${hidden} more`}
+            </button>
+          )}
         </div>
 
+        {/* Tech from apps built mostly with AI: listed for honesty, kept apart from the skill pills. */}
+        {ai.length > 0 && (
+          <p className="mt-4 text-sm text-slate-400 leading-relaxed">
+            <i className="fas fa-robot mr-1.5 text-slate-500" aria-hidden="true"></i>
+            Built with AI assistance:{" "}
+            {ai.map((tech, i) => {
+              const active = isActive(tech);
+              return (
+                <Fragment key={tech}>
+                  {i > 0 && <span className="text-slate-600"> · </span>}
+                  <button
+                    type="button"
+                    onClick={() => toggleSelectedTech(tech)}
+                    aria-pressed={active}
+                    title={active ? "Clear highlight" : `Highlight ${tech}`}
+                    className={`hover:text-slate-100 transition-colors ${
+                      active ? "text-ocean-primary underline underline-offset-4" : ""
+                    }`}
+                  >
+                    {tech}
+                  </button>
+                </Fragment>
+              );
+            })}
+          </p>
+        )}
+
         {shown.length > 0 && (
-          <div className="mt-5 pt-4 border-t border-ocean-outline/60">
-            <p className="text-xs uppercase tracking-wider text-slate-500 mb-3">
-              {related.length === 1 ? "Project" : "Projects"}
-            </p>
-            <div className="flex flex-wrap gap-3">
+          <div className="mt-6">
+            <ul className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {shown.map((p) => (
-                <a
-                  key={p.slug}
-                  href={`#/projects/${p.slug}`}
-                  className="group flex items-center gap-2.5 rounded-lg border border-ocean-outline bg-ocean-dark/40 pr-3 hover:border-ocean-primary transition-colors"
-                >
-                  <img src={p.image} alt="" loading="lazy" className="w-16 h-9 object-cover rounded-l-lg" />
-                  <span className="text-sm text-slate-300 group-hover:text-ocean-primary transition-colors">
-                    {p.title.split(" — ")[0]}
-                  </span>
-                </a>
+                <li key={p.slug}>
+                  <a href={`#/projects/${p.slug}`} className="group block">
+                    <img
+                      src={p.image}
+                      alt=""
+                      loading="lazy"
+                      className="w-full aspect-[2.05] object-cover rounded-md border border-ocean-outline group-hover:border-ocean-primary transition-colors"
+                    />
+                    <span className="block mt-1.5 text-xs text-slate-400 group-hover:text-ocean-primary transition-colors leading-snug">
+                      {p.title.split(" — ")[0]}
+                    </span>
+                  </a>
+                </li>
               ))}
-              {related.length > shown.length && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    const group = related.every((p) => p.kind === "side") ? "side-projects" : "client-work";
-                    const el = document.getElementById(group);
-                    if (el) el.scrollIntoView({ behavior: "smooth" });
-                    else window.location.href = "#/projects";
-                  }}
-                  className="text-sm text-ocean-primary hover:text-ocean-primary/80 px-2"
-                >
-                  +{related.length - shown.length} more →
-                </button>
-              )}
-            </div>
+            </ul>
+            {related.length > shown.length && (
+              <button
+                type="button"
+                onClick={() => {
+                  const group = related.every((p) => p.kind === "side") ? "side-projects" : "client-work";
+                  const el = document.getElementById(group);
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                  else window.location.href = "#/projects";
+                }}
+                className="mt-3 text-sm text-ocean-primary hover:text-ocean-primary/80"
+              >
+                +{related.length - shown.length} more projects →
+              </button>
+            )}
           </div>
         )}
       </div>

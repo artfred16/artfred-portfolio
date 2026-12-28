@@ -70,11 +70,18 @@ const pick = (...names: string[]) => names.map((n) => {
 });
 
 // Grouped the way hiring managers scan a stack: by the layer of the work.
-export const techGroups: { title: string; icon: string; items: Tech[] }[] = [
+// `aiAssisted` marks tech used only in my own apps, built mostly with AI: shown apart, not claimed as a skill.
+export const techGroups: { title: string; icon: string; items: Tech[]; aiAssisted?: boolean; note?: string }[] = [
   { title: "Backend", icon: "fas fa-server", items: pick("Laravel", "PHP", "Livewire", "Filament", "Inertia.js", "Laravel Nova", "Laravel Horizon", "Laravel Telescope", "GraphQL") },
-  { title: "Frontend", icon: "fas fa-display", items: pick("Vue.js", "Nuxt.js", "React", "Angular", "Svelte", "TypeScript", "JavaScript", "HTML5", "CSS3", "TailwindCSS", "Sass", "Bootstrap", "jQuery", "Alpine.js", "RxJS", "Vite") },
-  { title: "Mobile & Desktop", icon: "fas fa-mobile-screen", items: pick("React Native", "Expo", "Ionic", "Kotlin", "Swift", "Tauri", "Rust", "Electron") },
-  { title: "Databases & Caching", icon: "fas fa-database", items: pick("MySQL", "PostgreSQL", "MSSQL", "SQLite", "Redis") },
+  { title: "Frontend & Mobile", icon: "fas fa-display", items: pick("Vue.js", "Nuxt.js", "React", "Angular", "TypeScript", "JavaScript", "HTML5", "CSS3", "TailwindCSS", "Sass", "Bootstrap", "jQuery", "Alpine.js", "RxJS", "Ionic", "Vite") },
   { title: "DevOps & Hosting", icon: "fas fa-cloud", items: pick("Docker", "Laravel Forge", "Envoyer", "Cloudflare", "Ubuntu", "Git", "Github", "Bitbucket", "Bugsnag", "NPM") },
+  { title: "Databases & Caching", icon: "fas fa-database", items: pick("MySQL", "PostgreSQL", "MSSQL", "SQLite", "Redis") },
   { title: "Tools & AI", icon: "fas fa-wand-magic-sparkles", items: pick("Claude", "Claude Code", "AI-Assisted Dev", "Figma", "Jira", "Zapier", "Wordpress", "Divi") },
+  {
+    title: "Shipped with AI assistance",
+    icon: "fas fa-robot",
+    aiAssisted: true,
+    note: "Used in my own apps, written mostly by AI with me directing and testing. Not skills I'd claim on their own.",
+    items: pick("React Native", "Expo", "Svelte", "Tauri", "Electron", "Rust", "Swift", "Kotlin"),
+  },
 ];

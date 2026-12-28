@@ -2,13 +2,13 @@ import { Project } from "@/lib/types";
 
 interface ProjectCardProps {
   project: Project;
-  /** Show the technology tags. Side projects leave them for their own page, to keep the cards short. */
+  /** Show the technology tags and the whole description. Side projects keep both for their own page, to keep the cards short. */
   showTech?: boolean;
 }
 
 export default function ProjectCard({ project, showTech = true }: ProjectCardProps) {
   return (
-    <div className="project-card group">
+    <div className="project-card group relative cursor-pointer">
       <img
         src={project.image}
         alt={project.title}
@@ -22,13 +22,13 @@ export default function ProjectCard({ project, showTech = true }: ProjectCardPro
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-400 hover:text-code-blue transition-colors"
+              className="relative z-10 text-slate-400 hover:text-code-blue transition-colors"
             >
               <i className="fas fa-external-link-alt"></i>
             </a>
           )}
         </div>
-        <p className="text-slate-300 mb-4">{project.description}</p>
+        <p className={`text-slate-300 mb-4 ${showTech ? "" : "line-clamp-3"}`} title={showTech ? undefined : project.description}>{project.description}</p>
         {showTech && <div className="flex flex-wrap gap-2 mb-4">
           {project.technologies.map((tech) => (
             <span
@@ -64,7 +64,7 @@ export default function ProjectCard({ project, showTech = true }: ProjectCardPro
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-400 hover:text-code-blue transition-colors"
+                className="relative z-10 text-slate-400 hover:text-code-blue transition-colors"
               >
                 <i className="fab fa-github"></i>
               </a>
@@ -74,18 +74,19 @@ export default function ProjectCard({ project, showTech = true }: ProjectCardPro
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-400 hover:text-code-blue transition-colors"
+                className="relative z-10 text-slate-400 hover:text-code-blue transition-colors"
               >
                 <i className="fas fa-globe"></i>
               </a>
             )}
           </div>
-          <button
-            onClick={() => window.location.href = `#/projects/${project.slug}`}
-            className="text-ocean-primary hover:text-ocean-primary/80 transition-colors text-sm font-medium"
+          {/* Stretched over the whole card, so clicking anywhere opens the project. */}
+          <a
+            href={`#/projects/${project.slug}`}
+            className="text-ocean-primary group-hover:text-ocean-primary/80 transition-colors text-sm font-medium after:absolute after:inset-0 after:content-['']"
           >
             View Details →
-          </button>
+          </a>
         </div>
       </div>
     </div>

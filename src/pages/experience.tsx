@@ -8,13 +8,14 @@ export default function ExperiencePage() {
   const selected = useSelectedTech();
   const usesSelected = (technologies: string[]) =>
     !selected || technologies.some((t) => techKey(t) === techKey(selected));
-  const matchCount = experiences.filter((e) => usesSelected(e.technologies)).length;
+  const roleUses = (e: (typeof experiences)[number]) => usesSelected([...e.technologies, ...(e.aiAssisted ?? [])]);
+  const matchCount = experiences.filter(roleUses).length;
 
   return (
     <Fragment>
       <ScrollToTop/>
       <section id="experience" className="py-20 px-6 bg-ocean-surface/30">
-        <div className="container mx-auto max-w-4xl">
+        <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               <span className="text-slate-400 font-mono">// </span>
@@ -48,16 +49,16 @@ export default function ExperiencePage() {
 
           <div className="relative">
             {/* Timeline Line */}
-            <div className="absolute md:block hidden left-8 top-0 bottom-0 w-0.5 timeline-line"></div>
+            <div className="absolute md:block hidden left-[8.25rem] -translate-x-1/2 top-2 bottom-2 w-0.5 timeline-line"></div>
 
             {/* Timeline Items */}
-            <div className="space-y-12">
+            <div className="space-y-10">
               {experiences.map((experience) => (
                   <TimelineItem
                     key={experience.id}
                     experience={experience}
                     selectedTech={selected}
-                    dimmed={!usesSelected(experience.technologies)}
+                    dimmed={!roleUses(experience)}
                   />
               ))}
             </div>

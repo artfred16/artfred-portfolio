@@ -29,7 +29,7 @@ export type TechUsage = {
 export function techUsage(name: string): TechUsage {
   const key = techKey(name);
   const uses = (list: string[]) => list.some((t) => techKey(t) === key);
-  const jobs = experiences.filter((e) => uses(e.technologies));
+  const jobs = experiences.filter((e) => uses(e.technologies) || uses(e.aiAssisted ?? []));
   // A project counts through its tags or through the tools found in its repo.
   const projectList = projects
     .filter((p) => uses(p.technologies) || uses(p.tools ?? []))
