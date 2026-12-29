@@ -397,9 +397,9 @@ export const projects: (Project & {
         image: "/images/mo-cover-v2.png",
         gallery: [
             "/images/mo-cover-v2.png",
-            "/images/mo-1.png",
+            "/images/mo-1-v110.png",
             "/images/mo-2.png",
-            "/images/mo-3.png",
+            "/images/mo-3-v110.png",
         ],
         technologies: ["React Native", "Expo", "TypeScript", "Expo Router", "SQLite"],
         features: [
@@ -437,7 +437,7 @@ export const projects: (Project & {
             "/images/sa-cover-v2.png",
             "/images/sa-1.jpg",
             "/images/sa-2.jpg",
-            "/images/sa-3.jpg",
+            "/images/sa-3-v021.jpg",
         ],
         technologies: ["Tauri", "Rust", "Svelte", "TypeScript", "SQLite"],
         features: [
@@ -618,8 +618,8 @@ export const projects: (Project & {
             "/images/sp-1-lime.jpg",
             "/images/sp-2-lime.jpg",
             "/images/sp-3-lime.jpg",
-            "/images/sp-4-lime.jpg",
-            "/images/sp-5-lime.jpg",
+            "/images/sp-4-v033.jpg",
+            "/images/sp-5-v033.jpg",
             "/images/sp-6-lime.jpg",
         ],
         technologies: ["React Native", "Expo", "TypeScript", "Skia", "Reanimated", "SQLite", "Kotlin", "ML Kit"],
