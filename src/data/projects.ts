@@ -612,9 +612,9 @@ export const projects: (Project & {
         title: "Scratchpawd — Handwritten Notes for Tablets",
         description: "Free note-taking app for Android tablets, iPad and iPhone, and for any computer in the browser, built with React Native and Skia. Write with a pen or finger, mark up PDF and Word files, record audio and export.",
         longDescription: "Scratchpawd is a notebook for tablets with every feature free. Write with a pen or a finger on ruled, grid, dotted, Cornell or music paper, open a PDF or Word worksheet and answer right on it, and keep the sound of a class in the same notebook. Handwriting turns into tidy typed text when you pause, and can be searched, all on the device itself. In the browser this needs one download and works in English. Notes export as PDF, pictures or text, and a backup file moves everything between the apps and the browser version, which also works offline. No account, no ads, and notes are not uploaded. This is an early beta: install it or open it from my downloads page. The iPad and iPhone app is installed from a computer with Sideloadly.",
-        image: "/images/sp-cover-lime.png",
+        image: "/images/sp-cover-v035.png",
         gallery: [
-            "/images/sp-cover-lime.png",
+            "/images/sp-cover-v035.png",
             "/images/sp-1-v035.jpg",
             "/images/sp-2-v035.jpg",
             "/images/sp-3-v035.jpg",
