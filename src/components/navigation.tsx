@@ -1,130 +1,155 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useHashLocation } from "wouter/use-hash-location";
+import Logo from "@/components/logo";
+import { BRAND_GRADIENT, SECTIONS, useGoToSection } from "@/lib/site";
+
+// Home is the logo and Contact is the button, so only these sit in the link row.
+const LINKS = [
+  { id: "skills", label: "Tech Stack" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+];
 
 export default function Navigation() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-  const [location, navigate] = useHashLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState("home");
+  const [scrolled, setScrolled] = useState(false);
+  const [location] = useHashLocation();
+  const goTo = useGoToSection();
 
   useEffect(() => {
-    const sections = ["home", "experience", "projects", "contact"];
-    // Only run scroll detection on home page
+    // Other pages: light up the section they belong to (a project page belongs to Projects).
     if (location !== "/") {
-      const section = location.split("/")[1];
-      sections.includes(section) && setActiveSection(section);
-      return;
+      const first = location.split("/")[1];
+      setActive((SECTIONS as readonly string[]).includes(first) ? first : "");
     }
-    
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 100;
-
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const offsetTop = element.offsetTop;
-          const offsetBottom = offsetTop + element.offsetHeight;
-          
-          if (scrollPosition >= offsetTop && scrollPosition < offsetBottom) {
-            setActiveSection(section);
-            break;
-          }
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      if (location !== "/") return;
+      const y = window.scrollY + 120;
+      for (const id of SECTIONS) {
+        const el = document.getElementById(id);
+        if (el && y >= el.offsetTop && y < el.offsetTop + el.offsetHeight) {
+          setActive(id);
+          break;
         }
       }
     };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [location]);
 
-  const scrollToSection = (sectionId: string) => {
-    // If not on home page, navigate to home first
-    if (sectionId == "home" && location !== "/") {
-      navigate('/');
-      return;
-    }
+  useEffect(() => setMenuOpen(false), [location]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
-    if (location !== "/") {
-      window.location.href = `/#${sectionId}`;
-      return;
-    }
-    
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const offsetTop = element.offsetTop - 80;
-      window.scrollTo({
-        top: offsetTop,
-        behavior: "smooth"
-      });
-    }
-    setIsMobileMenuOpen(false);
+  const go = (id: string) => {
+    setMenuOpen(false);
+    goTo(id);
   };
 
-  const navLinks = [
-    { id: "home", label: "Home" },
-    { id: "experience", label: "Experience" },
-    { id: "projects", label: "Projects" },
-    { id: "contact", label: "Contact" }
-  ];
-
   return (
-    <nav className="fixed top-0 left-0 right-0 bg-ocean-dark/95 backdrop-blur-md border-b border-ocean-outline z-50">
-      <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className="flex items-center space-x-1">
-              <i className="fas fa-code text-laravel-red text-xl"></i>
-            </div>
-            <button
-              onClick={() => window.location.href = "/"}
-              className="font-mono font-bold text-xl hover:text-ocean-primary transition-colors"
-            >
-              artfred.dev
-            </button>
-          </div>
-          
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-8">
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => scrollToSection(link.id)}
-                className={`nav-link transition-colors ${
-                  activeSection === link.id
-                    ? "text-ocean-primary"
-                    : "text-slate-300 hover:text-ocean-primary"
-                }`}
-              >
-                {link.label}
-              </button>
-            ))}
-          </div>
-          
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-slate-300 hover:text-ocean-primary"
+    <nav
+      aria-label="Main"
+      className={`fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-md transition-all duration-300 ${
+        scrolled || menuOpen
+          ? "bg-ocean-dark/90 border-ocean-outline shadow-[0_10px_30px_-15px_rgba(0,0,0,0.8)]"
+          : "bg-ocean-dark/40 border-transparent"
+      }`}
+    >
+      <div className={`container mx-auto px-6 transition-all duration-300 ${scrolled ? "py-2.5" : "py-4"}`}>
+        <div className="flex items-center justify-between gap-6">
+          <a
+            href="#/"
+            onClick={(e) => {
+              e.preventDefault();
+              go("home");
+            }}
+            className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-primary"
+            aria-label="Home"
           >
-            <i className="fas fa-bars text-xl"></i>
-          </button>
-        </div>
-        
-        {/* Mobile Navigation */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-ocean-outline">
-            <div className="flex flex-col space-y-4 pt-4">
-              {navLinks.map((link) => (
+            <Logo compact={scrolled} />
+          </a>
+
+          {/* Wide screens: links with a gradient underline under the current section, then the button. */}
+          <div className="hidden md:flex items-center gap-8">
+            {LINKS.map((link) => {
+              const on = active === link.id;
+              return (
                 <button
                   key={link.id}
-                  onClick={() => scrollToSection(link.id)}
-                  className={`text-left transition-colors ${
-                    activeSection === link.id
-                      ? "text-ocean-primary"
-                      : "text-slate-300 hover:text-ocean-primary"
+                  type="button"
+                  onClick={() => go(link.id)}
+                  aria-current={on ? "location" : undefined}
+                  className={`group relative py-1 text-sm font-medium transition-colors ${
+                    on ? "text-slate-100" : "text-slate-400 hover:text-slate-100"
                   }`}
                 >
                   {link.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -bottom-0.5 left-0 right-0 h-0.5 rounded-full ${BRAND_GRADIENT} origin-left transition-transform duration-300 ${
+                      on ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100 opacity-60"
+                    }`}
+                  ></span>
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => go("contact")}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white ${BRAND_GRADIENT} shadow-[0_8px_24px_-10px_rgba(109,93,246,0.9)] transition hover:brightness-110 hover:-translate-y-px`}
+            >
+              Get in touch
+              <i className="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="md:hidden w-10 h-10 -mr-2 rounded-lg text-slate-300 hover:text-slate-100 hover:bg-slate-700/40"
+          >
+            <i className={`fas ${menuOpen ? "fa-xmark" : "fa-bars"} text-xl`} aria-hidden="true"></i>
+          </button>
+        </div>
+
+        {menuOpen && (
+          <div id="mobile-menu" className="md:hidden mt-3 pb-3 pt-3 border-t border-ocean-outline animate-in fade-in slide-in-from-top-2 duration-200">
+            <div className="flex flex-col">
+              {LINKS.map((link) => (
+                <button
+                  key={link.id}
+                  type="button"
+                  onClick={() => go(link.id)}
+                  aria-current={active === link.id ? "location" : undefined}
+                  className={`flex items-center gap-3 rounded-lg px-2 py-3 text-left transition-colors ${
+                    active === link.id ? "text-slate-100" : "text-slate-400 hover:text-slate-100"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-5 w-1 rounded-full ${active === link.id ? BRAND_GRADIENT : "bg-transparent"}`}
+                  ></span>
+                  {link.label}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => go("contact")}
+                className={`mt-3 inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 font-semibold text-white ${BRAND_GRADIENT}`}
+              >
+                Get in touch
+                <i className="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+              </button>
             </div>
           </div>
         )}

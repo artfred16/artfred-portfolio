@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- The mark alone, one color, no tile. -->
+  <g transform="translate(512 507) scale(1.3) translate(-512 -507)">
+    <path d="M250 715 L430 300 L610 715 M315 565 H545" stroke="#fff" stroke-width="96" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="712" y="652" width="124" height="76" rx="30" fill="#fff"/>
+  </g>
+</svg>

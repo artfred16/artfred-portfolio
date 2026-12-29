@@ -101,6 +101,7 @@ export default {
         // Hero wall of project covers: each list is shown twice, so moving by half loops seamlessly.
         "wall-up": {from: {transform: "translateY(0)"}, to: {transform: "translateY(-50%)"}},
         "wall-down": {from: {transform: "translateY(-50%)"}, to: {transform: "translateY(0)"}},
+        cursor: { "0%, 55%": { opacity: "1" }, "60%, 95%": { opacity: "0" }, "100%": { opacity: "1" } },
         "marquee": {from: {transform: "translateX(0)"}, to: {transform: "translateX(-50%)"}},
       },
       animation: {
@@ -108,6 +109,7 @@ export default {
         "accordion-up": "accordion-up 0.2s ease-out",
         "wall-up": "wall-up 70s linear infinite",
         "wall-down": "wall-down 80s linear infinite",
+        cursor: "cursor 1.2s steps(1) infinite",
         "marquee": "marquee 60s linear infinite",
       },
     },
