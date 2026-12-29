@@ -611,7 +611,7 @@ export const projects: (Project & {
         tools: ["React", "Git", "Github", "NPM", "Claude Code"],
         title: "Scratchpawd — Handwritten Notes for Tablets",
         description: "Free note-taking app for Android tablets, iPad and iPhone, and for any computer in the browser, built with React Native and Skia. Write with a pen or finger, mark up PDF and Word files, record audio and export.",
-        longDescription: "Scratchpawd is a notebook for tablets with every feature free. Write with a pen or a finger on ruled, grid, dotted, Cornell or music paper, open a PDF or Word worksheet and answer right on it, and keep the sound of a class in the same notebook. In the apps, handwriting can be searched or turned into typed text on the device itself. Notes export as PDF, pictures or text, and a backup file moves everything between the apps and the browser version, which also works offline. No account, no ads, and notes are not uploaded. This is an early beta: install it or open it from my downloads page. The iPad and iPhone app is installed from a computer with Sideloadly.",
+        longDescription: "Scratchpawd is a notebook for tablets with every feature free. Write with a pen or a finger on ruled, grid, dotted, Cornell or music paper, open a PDF or Word worksheet and answer right on it, and keep the sound of a class in the same notebook. Handwriting turns into tidy typed text when you pause, and can be searched, all on the device itself. In the browser this needs one download and works in English. Notes export as PDF, pictures or text, and a backup file moves everything between the apps and the browser version, which also works offline. No account, no ads, and notes are not uploaded. This is an early beta: install it or open it from my downloads page. The iPad and iPhone app is installed from a computer with Sideloadly.",
         image: "/images/sp-cover-lime.png",
         gallery: [
             "/images/sp-cover-lime.png",
@@ -626,7 +626,7 @@ export const projects: (Project & {
         features: [
             "Pen, ballpoint, pencil, highlighter and laser pointer with size, smoothing and pressure",
             "Writing on PDF and Word files without changing the original",
-            "Handwriting search, and handwriting turned into typed text, in the apps",
+            "Handwriting that turns into typed text by itself, and handwriting search",
             "A browser version from the same code, for iPad and computers, that works offline",
             "Shapes, ruler, layers, pictures, stickers and text in several fonts",
             "Audio recordings kept inside the notebook",
