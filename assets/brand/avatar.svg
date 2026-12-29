@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Profile photo: full-bleed square, the mark kept well inside the circle sites crop it to. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0ea5e9"/>
+      <stop offset=".55" stop-color="#6d5df6"/>
+      <stop offset="1" stop-color="#c0398f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#g)"/>
+  <g transform="translate(512 512) scale(0.92) translate(-519 -507)">
+    <path d="M250 715 L430 300 L610 715 M315 565 H545" stroke="#fff" stroke-width="96" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="712" y="652" width="124" height="76" rx="30" fill="#ffcf3f"/>
+  </g>
+</svg>
