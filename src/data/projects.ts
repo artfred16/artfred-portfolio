@@ -620,7 +620,7 @@ export const projects: (Project & {
             "/images/sp-3-lime.jpg",
             "/images/sp-4-v033.jpg",
             "/images/sp-5-v033.jpg",
-            "/images/sp-6-lime.jpg",
+            "/images/sp-6-v035.jpg",
         ],
         technologies: ["React Native", "Expo", "TypeScript", "Skia", "Reanimated", "SQLite", "Kotlin", "ML Kit"],
         features: [
