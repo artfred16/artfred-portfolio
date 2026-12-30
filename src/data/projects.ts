@@ -687,4 +687,43 @@ export const projects: (Project & {
         role: "Full-Stack Developer",
         duration: "April 2018 - February 2020",
     },
+    {
+        id: 18,
+        year: 2026,
+        kind: "side",
+        slug: "copeecat",
+        brand: ["#d97c42", "#8f3a14"],
+        tools: ["Cloudflare", "Wrangler", "Git", "Playwright", "Claude Code"],
+        title: "Copeecat — Coffee Chats for Slack Teams",
+        description: "Slack bot that introduces coworkers for coffee chats, two at a time, on a schedule. It remembers who has met, helps each pair pick a time, and gives admins a small website. Runs on Cloudflare Workers with plain JavaScript.",
+        longDescription: "Copeecat pairs up the people in a Slack channel for coffee chats. Each pair gets a group message with a question to start with, picks a time in Slack and adds it to their calendar, and is asked later whether they met. New faces come first, then pairs from longest ago, and with an odd number one person sits out and is first in line next time. Anyone can skip a round or pause without leaving Slack. Admins sign in with Slack to a small website, where they set the schedule, check, swap and approve the pairs, see the history of every round and import a list of past pairings. Each company has its own workspace, and joins with an invite link that works once. The bot has no permission to read message history, and Slack tokens are stored encrypted. It runs on Cloudflare: a Worker handles Slack and the website, D1 holds the data, and a queue splits each round into many small jobs. The only package it needs is Cloudflare's own command line tool.",
+        image: "/images/cc-cover.png",
+        gallery: [
+            "/images/cc-cover.png",
+            "/images/cc-1.jpg",
+            "/images/cc-2.jpg",
+            "/images/cc-3.jpg",
+            "/images/cc-4.jpg",
+            "/images/cc-5.jpg",
+        ],
+        technologies: ["JavaScript", "Slack API", "Cloudflare Workers", "D1", "Queues", "SQLite", "OAuth", "HTML", "CSS"],
+        features: [
+            "Always pairs of two, with new faces first and as few repeats as possible",
+            "Pick a time in Slack, with buttons for Google, Outlook and Apple calendars",
+            "Pairs that go out by themselves, or only after an admin approves them",
+            "Swap two people, pair everyone again or send a round right away",
+            "History of every round, and import of past pairings from a spreadsheet",
+            "Skip a round or pause for a while, right in Slack",
+            "Invite links, so only invited companies can add it"
+        ],
+        challenges: [
+            "Splitting big rounds into small jobs, because the free plan allows 50 outgoing calls per run",
+            "Making sure nobody gets a message twice when a job stops halfway and runs again",
+            "Keeping each company's data apart, with signed requests and sign-in through Slack",
+            "Testing whole rounds, weeks of them, against a pretend Slack with a clock that can be moved"
+        ],
+        role: "Developer",
+        duration: "2026",
+        liveUrl: "https://artfred16.github.io/releases/copeecat/"
+    },
 ];
