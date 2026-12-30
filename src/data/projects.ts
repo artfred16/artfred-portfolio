@@ -494,7 +494,8 @@ export const projects: (Project & {
             "Camera, microphone and speaker switching during a call",
             "Screen and window sharing with a built-in picker",
             "Screenshots that paste straight into the chat",
-            "Per-account badges, notifications and mute, plus Do Not Disturb",
+            "Per-account badges, notifications, mute and work hours, plus Do not disturb that silences message sounds",
+            "Accounts that reopen by themselves after a connection or service problem",
             "Global mute shortcut, menu bar icon and ⌘1–9 account switching"
         ],
         challenges: [
