@@ -732,4 +732,45 @@ export const projects: (Project & {
         duration: "2026",
         liveUrl: "https://artfred16.github.io/releases/copeecat/"
     },
+    {
+        id: 19,
+        year: 2027,
+        kind: "side",
+        slug: "pawtluck",
+        brand: ["#8d6bf7", "#4a27c4"],
+        tools: ["Cloudflare", "Wrangler", "Git", "Playwright", "Claude Code"],
+        title: "Pawtluck — Browser Games for Remote Teams",
+        description: "Little multiplayer games for coworkers who are far apart. One link opens a room, people type a name and play in the browser next to their call: puzzles, drawing, bluffing, teamwork and cards, for 1 to 100 people. Runs on Cloudflare with plain JavaScript.",
+        longDescription: "Pawtluck is a collection of small games for remote teams, in beta. The host starts a room and shares its link, and everyone joins by typing a name, without an account. Games are sorted by kind and by how many people can play: some are made for a pair, others for a whole company of 100 on one call. In How Many? a crowd of cats runs by and everyone says how many there were. In Big Picture each person copies one square, and together they make a whole picture. In Where's the Cat? the team searches a house before breakfast, and in Two Halves each person sees half of a puzzle and has to talk to solve it. Bots can take empty places, many games get harder or easier with how the group plays, and every game has its own guide. A room is one Cloudflare Durable Object that holds the rules, the clock and the secrets, and sends each player only what that player may see. Rooms sleep between moves, so the games fit in a free plan. Names, answers and scores are erased with the room.",
+        image: "/images/pk-cover.png",
+        gallery: [
+            "/images/pk-cover.png",
+            "/images/pk-1.jpg",
+            "/images/pk-2.jpg",
+            "/images/pk-3.jpg",
+            "/images/pk-4.jpg",
+            "/images/pk-5.jpg",
+            "/images/pk-6.jpg",
+        ],
+        technologies: ["JavaScript", "WebSockets", "Cloudflare Workers", "Durable Objects", "Cloudflare Pages", "SVG", "Canvas", "HTML", "CSS"],
+        features: [
+            "Rooms that open with one link, without an account",
+            "Games for a pair, a small team or 100 people at once",
+            "Puzzles, teamwork, drawing, bluffing, get to know, and cards and luck",
+            "Bots that play at the group's level, or easier or harder",
+            "Options for rounds, time and level in many games",
+            "A puzzle of the day to play alone",
+            "A way back into the same place after a lost connection",
+            "Names, answers and scores that are erased with the room"
+        ],
+        challenges: [
+            "Keeping secrets on the server, so that nobody can read another player's cards or answers in the browser",
+            "Keeping 100 people in step with few, small messages, so that it fits in a free plan",
+            "Going on fairly when people leave, come back or never answer",
+            "Testing whole games in Chromium, Firefox and WebKit, and with 100 computer players in one room"
+        ],
+        role: "Developer",
+        duration: "2027",
+        liveUrl: "https://artfred16.github.io/releases/pawtluck/"
+    },
 ];
