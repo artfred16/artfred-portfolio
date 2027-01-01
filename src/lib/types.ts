@@ -22,6 +22,8 @@ export interface Experience {
 export interface Project {
   id: number;
   slug?: string;
+  /** What it was called before, so old links still open it. */
+  oldSlugs?: string[];
   title: string;
   description: string;
   image: string;

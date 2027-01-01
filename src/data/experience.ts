@@ -12,7 +12,7 @@ export const experiences: Experience[] = [
     aiAssisted: ["React Native", "Expo", "Svelte", "Tauri", "Electron", "Rust", "Swift", "Kotlin"],
     icon: "fas fa-rocket",
     color: "bg-ocean-secondary",
-    projects: ["scratchpawd", "pawnorama", "purraoke", "chatabby", "satchel", "monieover", "whisker-shutter", "meowdo", "tabbyshot", "catsnip"],
+    projects: ["scratchpawd", "pawnorama", "calicroon", "chatabby", "satchel", "monieover", "whisker-shutter", "meowdo", "tabbyshot", "catsnip"],
   },
   {
     id: 1,

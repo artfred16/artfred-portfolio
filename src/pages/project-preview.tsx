@@ -14,7 +14,7 @@ const outlineButton = "rounded-lg border border-white/60 px-5 py-2.5 font-semibo
 export default function ProjectPreview() {
   const [location, navigate] = useLocation();
   const slug = location.split("/").pop() || "";
-  const project = projects.find((p) => p.slug === slug || p.id === parseInt(slug));
+  const project = projects.find((p) => p.slug === slug || p.oldSlugs?.includes(slug) || p.id === parseInt(slug));
   const [viewing, setViewing] = useState<number | null>(null);
   const close = useCallback(() => setViewing(null), []);
 
